@@ -1,0 +1,150 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{aota2023zero}
+Aota, T., Tong, L.T.T., Okatani, T.: Zero-shot versus many-shot: Unsupervised texture anomaly detection. In: Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision. pp. 5564--5572 (2023)
+
+\bibitem{yang2025qwen3}
+Bai, S., Cai, Y., Chen, R., Chen, K., Chen, X., Cheng, Z., Deng, L., Ding, W., Gao, C., Ge, C., et~al.: Qwen3-vl technical report. arXiv preprint arXiv:2511.21631  (2025)
+
+\bibitem{wang2024qwen2}
+Bai, S., Chen, K., Liu, X., Wang, J., Ge, W., Song, S., Dang, K., Wang, P., Wang, S., Tang, J., et~al.: Qwen2.5-vl technical report. arXiv preprint arXiv:2502.13923  (2025)
+
+\bibitem{bajcsy2018revisiting}
+Bajcsy, R., Aloimonos, Y., Tsotsos, J.K.: Revisiting active perception. Autonomous Robots  \textbf{42}(2),  177--196 (2018)
+
+\bibitem{baldassini2024makes}
+Baldassini, F.B., Shukor, M., Cord, M., Soulier, L., Piwowarski, B.: What makes multimodal in-context learning work? In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 1539--1550 (2024)
+
+\bibitem{bergmann2019mvtec}
+Bergmann, P., Fauser, M., Sattlegger, D., Steger, C.: Mvtec ad--a comprehensive real-world dataset for unsupervised anomaly detection. In: Proceedings of the IEEE/CVF conference on computer vision and pattern recognition. pp. 9592--9600 (2019)
+
+\bibitem{bigverdi2025perception}
+Bigverdi, M., Adeli, E., Feizi, S.: Perception tokens enhance visual reasoning in multimodal language models. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 3836--3845 (2025)
+
+\bibitem{browne2012survey}
+Browne, C.B., Powley, E., Whitehouse, D., Lucas, S.M., Cowling, P.I., Rohlfshagen, P., Tavener, S., Perez, D., Samothrakis, S., Colton, S.: A survey of monte carlo tree search methods. IEEE Transactions on Computational Intelligence and AI in games  \textbf{4}(1),  1--43 (2012)
+
+\bibitem{cao2025personalizing}
+Cao, Y., Xu, X., Cheng, Y., Sun, C., Du, Z., Gao, L., Shen, W.: Personalizing vision-language models with hybrid prompts for zero-shot anomaly detection. IEEE Transactions on Cybernetics  (2025)
+
+\bibitem{carion2025sam}
+Carion, N., Gustafson, L., Hu, Y.T., Debnath, S., Hu, R., Suris, D., Ryali, C., Alwala, K.V., Khedr, H., Huang, A., et~al.: Sam 3: Segment anything with concepts. arXiv preprint arXiv:2511.16719  (2025)
+
+\bibitem{chao2025anomalyr1}
+Chao, Y., Liu, J., Tang, J., Wu, G.: Anomalyr1: A grpo-based end-to-end mllm for industrial anomaly detection. arXiv preprint arXiv:2504.11914  (2025)
+
+\bibitem{chen2024internvl}
+Chen, Z., Wu, J., Wang, W., Su, W., Chen, G., Xing, S., Zhong, M., Zhang, Q., Zhu, X., Lu, L., et~al.: Intern vl: Scaling up vision foundation models and aligning for generic visual-linguistic tasks. In: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition. pp. 24185--24198 (2024). \doi{10.1109/CVPR52733.2024.02283}
+
+\bibitem{chen2025can}
+Chen, Z., Chen, H., Imani, M., Imani, F.: Can multimodal large language models be guided to improve industrial anomaly detection? In: International Design Engineering Technical Conferences and Computers and Information in Engineering Conference. vol. 89213, p. V02BT02A051. American Society of Mechanical Engineers (2025)
+
+\bibitem{deng2025abound}
+Deng, R., Hu, Y., Zhang, X., Wang, Z., Liu, X., Dai, W.Z., Shan, C., Zhao, F.: Abound: Adversarial boundary-driven few-shot learning for multi-class anomaly detection. arXiv preprint arXiv:2511.22436  (2025)
+
+\bibitem{gao2025adaptclip}
+Gao, B.B., Zhou, Y., Yan, J., Cai, Y., Zhang, W., Wang, M., Liu, J., Liu, Y., Wang, L., Wang, C.: Adaptclip: Adapting clip for universal visual anomaly detection. arXiv preprint arXiv:2505.09926  (2025)
+
+\bibitem{guan2025emit}
+Guan, W., Lan, J., Cao, J., Tan, H., Zhu, H., Wang, W.: Emit: Enhancing mllms for industrial anomaly detection via difficulty-aware grpo. arXiv preprint arXiv:2507.21619  (2025)
+
+\bibitem{guo2025deepseek}
+Guo, D., Yang, D., Zhang, H., Song, J., Wang, P., Zhu, Q., Xu, R., Zhang, R., Ma, S., Bi, X., et~al.: Deepseek-r1: Incentivizing reasoning capability in llms via reinforcement learning. arXiv preprint arXiv:2501.12948  (2025)
+
+\bibitem{hochstein2002view}
+Hochstein, S., Ahissar, M.: View from the top. Neuron  \textbf{36}(5),  791--804 (2002). \doi{10.1016/S0896-6273(02)01091-7}
+
+\bibitem{huang2024multimodal}
+Huang, B., Mitra, C., Arbelle, A., Karlinsky, L., Darrell, T., Herzig, R.: Multimodal task vectors enable many-shot multimodal in-context learning. Advances in Neural Information Processing Systems  \textbf{37},  22124--22153 (2024)
+
+\bibitem{hurst2024gpt}
+Hurst, A., Lerer, A., Goucher, A.P., Perelman, A., Ramesh, A., Clark, A., Ostrow, A., Welihinda, A., Hayes, A., Radford, A., et~al.: Gpt-4o system card. arXiv preprint arXiv:2410.21276  (2024)
+
+\bibitem{jaech2024openai}
+Jaech, A., Kalai, A., Lerer, A., Richardson, A., El-Kishky, A., Low, A., Helyar, A., Madry, A., Beutel, A., Carney, A., et~al.: Openai o1 system card. arXiv preprint arXiv:2412.16720  (2024)
+
+\bibitem{jeong2023winclip}
+Jeong, J., Zou, Y., Kim, T., Zhang, D., Ravichandran, A., Dabeer, O.: Winclip: Zero-/few-shot anomaly classification and segmentation. In: Proceedings of the IEEE/CVF conference on computer vision and pattern recognition. pp. 19606--19616 (2023)
+
+\bibitem{jezek2021deep}
+Jezek, S., Jonak, M., Burget, R., Dvorak, P., Skotak, M.: Deep learning-based defect detection of metal parts: evaluating current methods in complex conditions. In: 2021 13th International congress on ultra modern telecommunications and control systems and workshops (ICUMT). pp. 66--71. IEEE (2021)
+
+\bibitem{ji2025autoiad}
+Ji, D., Hu, B., Zhou, Y.: Autoiad: Manager-driven multi-agent collaboration for automated industrial anomaly detection. arXiv preprint arXiv:2508.05503  (2025)
+
+\bibitem{jiang2024mmad}
+Jiang, X., Li, J., Deng, H., Liu, Y., Gao, B.B., Zhou, Y., Li, J., Wang, C., Zheng, F.: Mmad: A comprehensive benchmark for multimodal large language models in industrial anomaly detection. arXiv preprint arXiv:2410.09453  (2024)
+
+\bibitem{jin2025logicad}
+Jin, E., Feng, Q., Mou, Y., Lakemeyer, G., Decker, S., Simons, O., Stegmaier, J.: Logicad: Explainable anomaly detection via vlm-based text feature extraction. In: Proceedings of the AAAI Conference on Artificial Intelligence. vol.~39, pp. 4129--4137 (2025)
+
+\bibitem{li2025lad}
+Li, W., Chu, G., Chen, J., Xie, G.S., Shan, C., Zhao, F.: Lad-reasoner: Tiny multimodal models are good reasoners for logical anomaly detection. arXiv preprint arXiv:2504.12749  (2025)
+
+\bibitem{li2025iad}
+Li, Y., Cao, Y., Liu, C., Xiong, Y., Dong, X., Huang, C.: Iad-r1: Reinforcing consistent reasoning in industrial anomaly detection. arXiv preprint arXiv:2508.09178  (2025)
+
+\bibitem{li2025triad}
+Li, Y., Yuan, S., Wang, H., Li, Q., Liu, M., Xu, C., Shi, G., Zuo, W.: Triad: Empowering lmm-based anomaly detection with expert-guided region-of-interest tokenizer and manufacturing process. In: Proceedings of the IEEE/CVF International Conference on Computer Vision. pp. 21917--21926 (2025)
+
+\bibitem{liao2025ad}
+Liao, J., Su, Y., Tu, R.C., Jin, Z., Sun, W., Li, Y., Tao, D., Xu, X., Yang, X.: Ad-fm: Multimodal llms for anomaly detection via multi-stage reasoning and fine-grained reward optimization. arXiv preprint arXiv:2508.04175  (2025)
+
+\bibitem{liu2024llavanext}
+Liu, H., Li, C., Li, Y., Li, B., Zhang, Y., Shen, S., Lee, Y.J.: Llava-next: Improved reasoning, ocr, and world knowledge. \url{https://llava-vl.github.io/blog/2024-01-30-llava-next/} (January 2024), official project release page
+
+\bibitem{mecklenburg2024injecting}
+Mecklenburg, N., Lin, Y., Li, X., Holstein, D., Nunes, L., Malvar, S., Silva, B., Chandra, R., Aski, V., Yannam, P.K.R., et~al.: Injecting new knowledge into large language models via supervised fine-tuning. arXiv preprint arXiv:2404.00213  (2024)
+
+\bibitem{miao2025agentiad}
+Miao, J., Du, P., Fan, Y., Liu, Y., Wang, Y., He, R., Huang, L., Wang, Y.: Agentiad: Agentic industrial anomaly detection via adaptive memory augmentation. arXiv preprint arXiv:2512.13671  (2025)
+
+\bibitem{openai2025gpt5}
+{OpenAI}: Introducing gpt-5. \url{https://openai.com/index/introducing-gpt-5/} (August 7 2025), accessed: 2026-01-27
+
+\bibitem{song2025injectingdomainspecificknowledgelarge}
+Song, Z., Yan, B., Liu, Y., Fang, M., Li, M., Yan, R., Chen, X.: Injecting domain-specific knowledge into large language models: A comprehensive survey (2025), \url{https://arxiv.org/abs/2502.10708}
+
+\bibitem{wang2025pixel}
+Wang, H., Su, A., Ren, W., Lin, F., Chen, W.: Pixel reasoner: Incentivizing pixel-space reasoning with curiosity-driven reinforcement learning. arXiv preprint arXiv:2505.15966  (2025)
+
+\bibitem{wang2025internvl35}
+Wang, W., Gao, Z., Gu, L., Pu, H., Cui, L., Wei, X., Liu, Z., Jing, L., Ye, S., Shao, J., et~al.: Internvl3.5: Advancing open-source multimodal models in versatility, reasoning, and efficiency. arXiv preprint arXiv:2508.18265  (2025)
+
+\bibitem{wei2022chain}
+Wei, J., Wang, X., Schuurmans, D., Bosma, M., Xia, F., Chi, E., Le, Q.V., Zhou, D., et~al.: Chain-of-thought prompting elicits reasoning in large language models. Advances in neural information processing systems  \textbf{35},  24824--24837 (2022)
+
+\bibitem{wieler2007dagm}
+Wieler, M., Hahn, T.: Dagm 2007 benchmark datasets for defect detection. \url{https://doi.org/10.5281/zenodo.12750201} (2007). \doi{10.5281/zenodo.12750201}, zenodo archival release of the DAGM benchmark datasets
+
+\bibitem{yu2024visrag}
+Yu, S., Tang, C., Xu, B., Cui, J., Ran, J., Yan, Y., Liu, Z., Wang, S., Han, X., Liu, Z., et~al.: Visrag: Vision-based retrieval-augmented generation on multi-modality documents. arXiv preprint arXiv:2410.10594  (2024)
+
+\bibitem{yao2024minicpm}
+Yu, T., Wang, Z., Wang, C., Huang, F., Ma, W., He, Z., Cai, T., Chen, W., Huang, Y., Zhao, Y., et~al.: Minicpm-v 4.5: Cooking efficient mllms via architecture, data, and training recipe. arXiv preprint arXiv:2509.18154  (2025)
+
+\bibitem{zeng2025lr}
+Zeng, P., Pang, F., Wang, Z., Yang, A.: Lr-iad: Mask-free industrial anomaly detection with logical reasoning. arXiv preprint arXiv:2504.19524  (2025)
+
+\bibitem{zhang2025eiad}
+Zhang, Z., Ruan, J., Gao, X., Liu, T., Fu, Y.: Eiad: Explainable industrial anomaly detection via multi-modal large language models. In: 2025 IEEE International Conference on Multimedia and Expo (ICME). pp.~1--6. IEEE (2025)
+
+\bibitem{zhao2025omniad}
+Zhao, S., Lin, Y., Han, L., Zhao, Y., Wei, Y.: Omniad: Detect and understand industrial anomaly via multimodal reasoning. arXiv preprint arXiv:2505.22039  (2025)
+
+\bibitem{zheng2025deepeyes}
+Zheng, Z., Yang, M., Hong, J., Zhao, C., Xu, G., Yang, L., Shen, C., Yu, X.: Deepeyes: Incentivizing" thinking with images" via reinforcement learning. arXiv preprint arXiv:2505.14362  (2025)
+
+\bibitem{zhou2023anomalyclip}
+Zhou, Q., Pang, G., Tian, Y., He, S., Chen, J.: Anomalyclip: Object-agnostic prompt learning for zero-shot anomaly detection. arXiv preprint arXiv:2310.18961  (2023)
+
+\bibitem{zhu2025internvl3}
+Zhu, J., Wang, W., Chen, Z., Liu, Z., Ye, S., Gu, L., Tian, H., Duan, Y., Su, W., Shao, J., et~al.: Internvl3: Exploring advanced training and test-time recipes for open-source multimodal models. arXiv preprint arXiv:2504.10479  (2025)
+
+\bibitem{zou2022spot}
+Zou, Y., Jeong, J., Pemula, L., Zhang, D., Dabeer, O.: Spot-the-difference self-supervised pre-training for anomaly detection and segmentation. In: European conference on computer vision. pp. 392--408. Springer (2022)
+
+\end{thebibliography}

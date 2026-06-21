@@ -1,0 +1,213 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\def\@LN@column{1}
+\@writefile{toc}{\contentsline {title}{Global Logic and Local Search: Dual-Stream Multimodal In-Context Learning for Verifiable Industrial Anomaly Detection}{1}{chapter.1}\protected@file@percent }
+\@writefile{toc}{\authcount {8}}
+\@writefile{toc}{\contentsline {author}{Runzhi Deng$^*$ \and Yundi Hu$^*$ \and Yiming Zhong$^*$ \and Zhao Wang$^\dagger $ \and Xixi Liu \and Hongsong Wang \and Caifeng Shan \and Fang Zhao$^\dagger $}{1}{chapter.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces \textbf  {Motivation and Performance Overview.} The left panels visualize critical failure modes in industrial inspection, where LMMs typically suffer from \textbf  {Logic Hallucination} and \textbf  {Visual Bias} (top), while specialized models of smaller scale struggle with \textbf  {Semantic Blindness} and \textbf  {Resolution Limits} (bottom). We address these limitations by incorporating a tool-grounded \textit  {Global Logic} stream and an active \textit  {Local Search} stream to ensure auditable inspection. The right panels present quantitative analyses demonstrating that the GLLS framework significantly outperforms \textbf  {competitive general-purpose baselines} under a controlled budget of computation across five metrics on the MMAD-QA benchmark.}}{1}{figure.caption.2}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:motivation}{{1}{1}{\textbf {Motivation and Performance Overview.} The left panels visualize critical failure modes in industrial inspection, where LMMs typically suffer from \textbf {Logic Hallucination} and \textbf {Visual Bias} (top), while specialized models of smaller scale struggle with \textbf {Semantic Blindness} and \textbf {Resolution Limits} (bottom). We address these limitations by incorporating a tool-grounded \textit {Global Logic} stream and an active \textit {Local Search} stream to ensure auditable inspection. The right panels present quantitative analyses demonstrating that the GLLS framework significantly outperforms \textbf {competitive general-purpose baselines} under a controlled budget of computation across five metrics on the MMAD-QA benchmark}{figure.caption.2}{}}
+\newlabel{fig:motivation@cref}{{[figure][1][]1}{[1][1][]1}{}{}{}}
+\citation{hurst2024gpt,wang2024qwen2}
+\citation{li2025iad,chao2025anomalyr1,miao2025agentiad,ji2025autoiad,guan2025emit,zhao2025omniad}
+\citation{chen2025can}
+\citation{li2025triad}
+\citation{wei2022chain,jin2025logicad,li2025lad}
+\citation{yu2024visrag}
+\def\@LN@column{1}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{2}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{2}{Introduction}{section.1}{}}
+\newlabel{sec:intro@cref}{{[section][1][]1}{[1][2][]2}{}{}{}}
+\citation{hochstein2002view}
+\citation{bajcsy2018revisiting}
+\citation{carion2025sam}
+\citation{browne2012survey}
+\def\@LN@column{1}
+\citation{li2025iad}
+\citation{chao2025anomalyr1}
+\citation{guan2025emit}
+\citation{zeng2025lr}
+\citation{zhang2025eiad}
+\citation{li2025triad}
+\citation{zhao2025omniad}
+\citation{miao2025agentiad}
+\citation{gao2025adaptclip}
+\citation{deng2025abound}
+\citation{huang2024multimodal}
+\citation{baldassini2024makes}
+\citation{huang2024multimodal}
+\citation{bigverdi2025perception}
+\citation{yu2024visrag,song2025injectingdomainspecificknowledgelarge,mecklenburg2024injecting}
+\def\@LN@column{1}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{4}{section.2}\protected@file@percent }
+\newlabel{sec:related}{{2}{4}{Related Work}{section.2}{}}
+\newlabel{sec:related@cref}{{[section][2][]2}{[1][4][]4}{}{}{}}
+\citation{carion2025sam}
+\def\@LN@column{1}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces \textbf  {System Overview.} \textbf  {Offline Construction:} The \textbf  {Part-Aware Visual-Logical Atlas (PVLA)} is constructed from natural language specifications and a few normal reference images. The SAM 3 segmentation model extracts visual primitives to populate the atlas with canonical visual norms and executable logic. \textbf  {Online Dual-Stream Inference:} (1) The \textbf  {Global \& Logic Stream} executes tool-grounded checks via the SAM 3 model to validate structural integrity. (2) In parallel, the \textbf  {Fine-Grained \& Actions Stream} formulates the inspection process as a budgeted Markov Decision Process (MDP), utilizing \textbf  {MCTS} to actively zoom in on ambiguous regions. (3) A Vision-Language Model (VLM) performs the final \textbf  {Reference-Guided In-Context Verification} by fusing structural verdicts and local evidence chains.}}{5}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:pipeline}{{2}{5}{\textbf {System Overview.} \textbf {Offline Construction:} The \textbf {Part-Aware Visual-Logical Atlas (PVLA)} is constructed from natural language specifications and a few normal reference images. The SAM 3 segmentation model extracts visual primitives to populate the atlas with canonical visual norms and executable logic. \textbf {Online Dual-Stream Inference:} (1) The \textbf {Global \& Logic Stream} executes tool-grounded checks via the SAM 3 model to validate structural integrity. (2) In parallel, the \textbf {Fine-Grained \& Actions Stream} formulates the inspection process as a budgeted Markov Decision Process (MDP), utilizing \textbf {MCTS} to actively zoom in on ambiguous regions. (3) A Vision-Language Model (VLM) performs the final \textbf {Reference-Guided In-Context Verification} by fusing structural verdicts and local evidence chains}{figure.caption.3}{}}
+\newlabel{fig:pipeline@cref}{{[figure][2][]2}{[1][4][]5}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Method}{5}{section.3}\protected@file@percent }
+\newlabel{sec:method}{{3}{5}{Method}{section.3}{}}
+\newlabel{sec:method@cref}{{[section][3][]3}{[1][4][]5}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Overview of the GLLS Framework}{5}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:overview}{{3.1}{5}{Overview of the GLLS Framework}{subsection.3.1}{}}
+\newlabel{sec:overview@cref}{{[subsection][1][3]3.1}{[1][4][]5}{}{}{}}
+\citation{openai2025gpt5}
+\citation{carion2025sam,cao2025personalizing}
+\def\@LN@column{1}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Hybrid Atlas Construction}{6}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:construction}{{3.2}{6}{Hybrid Atlas Construction}{subsection.3.2}{}}
+\newlabel{sec:construction@cref}{{[subsection][2][3]3.2}{[1][6][]6}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Knowledge Expansion via GPT-5}{6}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Visual Grounding with SAM 3}{6}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Semantic Graph Formalism}{6}{section*.6}\protected@file@percent }
+\def\@LN@column{1}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Dual-Stream Verifiable Inference}{7}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:inference}{{3.3}{7}{Dual-Stream Verifiable Inference}{subsection.3.3}{}}
+\newlabel{sec:inference@cref}{{[subsection][3][3]3.3}{[1][7][]7}{}{}{}}
+\newlabel{sec:stream_1}{{3.3}{7}{Global \& Logic Stream}{section*.7}{}}
+\newlabel{sec:stream_1@cref}{{[subsection][3][3]3.3}{[1][7][]7}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Global \& Logic Stream}{7}{section*.7}\protected@file@percent }
+\citation{browne2012survey,jaech2024openai,guo2025deepseek,wang2025pixel,zheng2025deepeyes}
+\def\@LN@column{1}
+\newlabel{sec:stream_2}{{3.3}{8}{Fine-Grained \& Actions Stream}{section*.8}{}}
+\newlabel{sec:stream_2@cref}{{[subsection][3][3]3.3}{[1][8][]8}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Fine-Grained \& Actions Stream}{8}{section*.8}\protected@file@percent }
+\citation{jiang2024mmad}
+\citation{bergmann2019mvtec}
+\citation{zou2022spot}
+\citation{jezek2021deep}
+\citation{aota2023zero}
+\citation{wieler2007dagm}
+\citation{wang2024qwen2,yang2025qwen3}
+\citation{gao2025adaptclip}
+\citation{deng2025abound}
+\citation{jiang2024mmad}
+\citation{jiang2024mmad}
+\citation{jeong2023winclip}
+\citation{jeong2023winclip}
+\citation{zhou2023anomalyclip}
+\citation{zhou2023anomalyclip}
+\citation{gao2025adaptclip}
+\citation{gao2025adaptclip}
+\citation{li2025iad}
+\citation{liao2025ad}
+\def\@LN@column{1}
+\newlabel{sec:verdict}{{3.3}{9}{Reference-Guided In-Context Verification}{section*.9}{}}
+\newlabel{sec:verdict@cref}{{[subsection][3][3]3.3}{[1][9][]9}{}{}{}}
+\@writefile{toc}{\contentsline {subsubsection}{Reference-Guided In-Context Verification}{9}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Experiments}{9}{section.4}\protected@file@percent }
+\newlabel{sec:exp}{{4}{9}{Experiments}{section.4}{}}
+\newlabel{sec:exp@cref}{{[section][4][]4}{[1][9][]9}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Setup}{9}{subsection.4.1}\protected@file@percent }
+\citation{wang2024qwen2,yang2025qwen3,chen2024internvl,wang2025internvl35,zhu2025internvl3,yao2024minicpm,liu2024llavanext}
+\citation{yang2025qwen3}
+\citation{yao2024minicpm}
+\citation{jeong2023winclip,zhou2023anomalyclip,gao2025adaptclip,deng2025abound}
+\def\@LN@column{1}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Evaluation on the \textbf  {MMAD benchmark}~\cite  {jiang2024mmad} across MVTec and VisA domains. Results reflect the accuracy on specific MMAD-QA tasks. Gains and losses relative to the base model are indicated as superscripts (\textcolor {teal}{green} for increase, \textcolor {red}{red} for decrease). The best results are highlighted in bold.}}{10}{table.caption.11}\protected@file@percent }
+\newlabel{tab:main}{{1}{10}{Evaluation on the \textbf {MMAD benchmark}~\cite {jiang2024mmad} across MVTec and VisA domains. Results reflect the accuracy on specific MMAD-QA tasks. Gains and losses relative to the base model are indicated as superscripts (\textcolor {teal}{green} for increase, \textcolor {red}{red} for decrease). The best results are highlighted in bold}{table.caption.11}{}}
+\newlabel{tab:main@cref}{{[table][1][]1}{[1][9][]10}{}{}{}}
+\newlabel{sec:implementation}{{4.1}{10}{Implementation Details}{section*.10}{}}
+\newlabel{sec:implementation@cref}{{[subsection][1][4]4.1}{[1][9][]10}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Implementation Details}{10}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Main Results}{10}{subsection.4.2}\protected@file@percent }
+\def\@LN@column{1}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Cross-dataset generalization performance in industrial anomaly detection excluding VisA. We report binary classification accuracy (\%). * denotes threshold optimized using Youden's J statistic. \textbf  {GLLS (Ours)} variants are listed in the final section.}}{11}{table.caption.12}\protected@file@percent }
+\newlabel{tab:generalization_glls}{{2}{11}{Cross-dataset generalization performance in industrial anomaly detection excluding VisA. We report binary classification accuracy (\%). * denotes threshold optimized using Youden's J statistic. \textbf {GLLS (Ours)} variants are listed in the final section}{table.caption.12}{}}
+\newlabel{tab:generalization_glls@cref}{{[table][2][]2}{[1][9][]11}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Ablation Studies and Component Analysis}{11}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:ablation}{{4.3}{11}{Ablation Studies and Component Analysis}{subsection.4.3}{}}
+\newlabel{sec:ablation@cref}{{[subsection][3][4]4.3}{[1][11][]11}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Synergistic Contribution of Components}{11}{section*.15}\protected@file@percent }
+\def\@LN@column{1}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Ablation study of the proposed GLLS method on MVTec and VisA datasets. We compare the Base model, Offline-only (Knowledge Retrieval), Online-only (Two-stream Verification), and the full GLLS method. The checkmark (\text  {$\mathsurround \z@ \mathchar "458$}) indicates the inclusion of the corresponding module. Best results for each model are bolded.}}{12}{table.caption.13}\protected@file@percent }
+\newlabel{tab:ablation}{{3}{12}{Ablation study of the proposed GLLS method on MVTec and VisA datasets. We compare the Base model, Offline-only (Knowledge Retrieval), Online-only (Two-stream Verification), and the full GLLS method. The checkmark (\checkmark ) indicates the inclusion of the corresponding module. Best results for each model are bolded}{table.caption.13}{}}
+\newlabel{tab:ablation@cref}{{[table][3][]3}{[1][9][]12}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Ablation Studies on Core Architectural Components. (a) Step-wise ablation demonstrating the necessity of the Online Dual-Stream architecture. (b) Ablation on the Part-Aware Visual-Logical Atlas (PVLA) isolating the contribution of the Offline Construction strategy.}}{12}{table.caption.14}\protected@file@percent }
+\newlabel{tab:core_ablations}{{4}{12}{Ablation Studies on Core Architectural Components. (a) Step-wise ablation demonstrating the necessity of the Online Dual-Stream architecture. (b) Ablation on the Part-Aware Visual-Logical Atlas (PVLA) isolating the contribution of the Offline Construction strategy}{table.caption.14}{}}
+\newlabel{tab:core_ablations@cref}{{[table][4][]4}{[1][9][]12}{}{}{}}
+\newlabel{tab:stream_ablation}{{4a}{12}{Impact of Online Dual-Stream}{table.caption.14}{}}
+\newlabel{tab:stream_ablation@cref}{{[subtable][1][4]4a}{[1][9][]12}{}{}{}}
+\newlabel{sub@tab:stream_ablation}{{a}{12}{Impact of Online Dual-Stream}{table.caption.14}{}}
+\newlabel{sub@tab:stream_ablation@cref}{{[subtable][1][4]4a}{[1][9][]12}{}{}{}}
+\newlabel{tab:pvla_ablation}{{4b}{12}{Impact of Offline PVLA}{table.caption.14}{}}
+\newlabel{tab:pvla_ablation@cref}{{[subtable][2][4]4b}{[1][9][]12}{}{}{}}
+\newlabel{sub@tab:pvla_ablation}{{b}{12}{Impact of Offline PVLA}{table.caption.14}{}}
+\newlabel{sub@tab:pvla_ablation@cref}{{[subtable][2][4]4b}{[1][9][]12}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{System Efficiency and Search Robustness}{12}{section*.19}\protected@file@percent }
+\def\@LN@column{1}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces \textbf  {Efficiency Analysis.} Latency breakdown. Total latency $T_{total} \approx \max (T_{glob}, T_{search}) + T_{verif}$ confirms that the fine-grained search overhead is fully masked by the parallel logic checks. \textbf  {G\&L}: Global \& Logic; \textbf  {FG\&A}: Fine-Grained \& Actions.}}{13}{table.caption.16}\protected@file@percent }
+\newlabel{tab:efficiency_overall}{{5}{13}{\textbf {Efficiency Analysis.} Latency breakdown. Total latency $T_{total} \approx \max (T_{glob}, T_{search}) + T_{verif}$ confirms that the fine-grained search overhead is fully masked by the parallel logic checks. \textbf {G\&L}: Global \& Logic; \textbf {FG\&A}: Fine-Grained \& Actions}{table.caption.16}{}}
+\newlabel{tab:efficiency_overall@cref}{{[table][5][]5}{[1][12][]13}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces \textbf  {Ablation Study on Fine-Grained \& Actions Stream.} Default setting ($K_{max}=3, N=50, C_p=2.0$) is highlighted in \colorbox {gray!15}{gray}. We report \textit  {Total Time} for (b) and specific \textit  {Search Time} for (c).}}{13}{table.caption.17}\protected@file@percent }
+\newlabel{tab:mcts_ablation_combined}{{6}{13}{\textbf {Ablation Study on Fine-Grained \& Actions Stream.} Default setting ($K_{max}=3, N=50, C_p=2.0$) is highlighted in \colorbox {gray!15}{gray}. We report \textit {Total Time} for (b) and specific \textit {Search Time} for (c)}{table.caption.17}{}}
+\newlabel{tab:mcts_ablation_combined@cref}{{[table][6][]6}{[1][12][]13}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Qualitative Visualization}{13}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:qualitative}{{4.4}{13}{Qualitative Visualization}{subsection.4.4}{}}
+\newlabel{sec:qualitative@cref}{{[subsection][4][4]4.4}{[1][13][]13}{}{}{}}
+\def\@LN@column{1}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces \textbf  {Qualitative Visualization of the GLLS Inference Process.} Using a zipper inspection as an example, the framework illustrates the synthesis of global structural checks and local high-resolution evidence for verifiable diagnosis.}}{14}{figure.caption.18}\protected@file@percent }
+\newlabel{fig:case}{{3}{14}{\textbf {Qualitative Visualization of the GLLS Inference Process.} Using a zipper inspection as an example, the framework illustrates the synthesis of global structural checks and local high-resolution evidence for verifiable diagnosis}{figure.caption.18}{}}
+\newlabel{fig:case@cref}{{[figure][3][]3}{[1][12][]14}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Conclusion}{14}{section.5}\protected@file@percent }
+\newlabel{sec:concl}{{5}{14}{Conclusion}{section.5}{}}
+\newlabel{sec:concl@cref}{{[section][5][]5}{[1][14][]14}{}{}{}}
+\bibstyle{splncs04}
+\bibdata{main}
+\bibcite{aota2023zero}{1}
+\bibcite{yang2025qwen3}{2}
+\bibcite{wang2024qwen2}{3}
+\bibcite{bajcsy2018revisiting}{4}
+\bibcite{baldassini2024makes}{5}
+\bibcite{bergmann2019mvtec}{6}
+\bibcite{bigverdi2025perception}{7}
+\bibcite{browne2012survey}{8}
+\bibcite{cao2025personalizing}{9}
+\bibcite{carion2025sam}{10}
+\bibcite{chao2025anomalyr1}{11}
+\bibcite{chen2024internvl}{12}
+\def\@LN@column{1}
+\bibcite{chen2025can}{13}
+\bibcite{deng2025abound}{14}
+\bibcite{gao2025adaptclip}{15}
+\bibcite{guan2025emit}{16}
+\bibcite{guo2025deepseek}{17}
+\bibcite{hochstein2002view}{18}
+\bibcite{huang2024multimodal}{19}
+\bibcite{hurst2024gpt}{20}
+\bibcite{jaech2024openai}{21}
+\bibcite{jeong2023winclip}{22}
+\bibcite{jezek2021deep}{23}
+\bibcite{ji2025autoiad}{24}
+\bibcite{jiang2024mmad}{25}
+\bibcite{jin2025logicad}{26}
+\bibcite{li2025lad}{27}
+\def\@LN@column{1}
+\bibcite{li2025iad}{28}
+\bibcite{li2025triad}{29}
+\bibcite{liao2025ad}{30}
+\bibcite{liu2024llavanext}{31}
+\bibcite{mecklenburg2024injecting}{32}
+\bibcite{miao2025agentiad}{33}
+\bibcite{openai2025gpt5}{34}
+\bibcite{song2025injectingdomainspecificknowledgelarge}{35}
+\bibcite{wang2025pixel}{36}
+\bibcite{wang2025internvl35}{37}
+\bibcite{wei2022chain}{38}
+\bibcite{wieler2007dagm}{39}
+\bibcite{yu2024visrag}{40}
+\bibcite{yao2024minicpm}{41}
+\bibcite{zeng2025lr}{42}
+\bibcite{zhang2025eiad}{43}
+\bibcite{zhao2025omniad}{44}
+\def\@LN@column{1}
+\bibcite{zheng2025deepeyes}{45}
+\bibcite{zhou2023anomalyclip}{46}
+\bibcite{zhu2025internvl3}{47}
+\bibcite{zou2022spot}{48}
+\def\@LN@column{1}
+\gdef \@abspage@last{18}

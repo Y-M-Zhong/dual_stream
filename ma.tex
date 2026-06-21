@@ -1,0 +1,718 @@
+\documentclass[runningheads]{llncs}
+
+\usepackage[review,year=2026,ID=9365]{eccv}
+%\usepackage{eccv}
+
+%\usepackage[mobile]{eccv}
+
+\usepackage{placeins}
+\setcounter{topnumber}{5}
+\setcounter{bottomnumber}{5}
+\setcounter{totalnumber}{10}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.8}
+\usepackage{multirow}
+\usepackage{eccvabbrv}
+\usepackage{fancyhdr}
+\setcounter{tocdepth}{2}
+\usepackage{graphicx}
+\usepackage{caption}
+
+
+\usepackage{array}    % 极其重要！用于表格列的 >{\raggedright\arraybackslash} 语法
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage[accsupp]{axessibility}
+\usepackage[pagebackref,breaklinks,colorlinks,citecolor=eccvblue]{hyperref}
+\usepackage{orcidlink}
+
+\begin{document}
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small Global Logic and Local Search: Dual-Stream Multimodal In-Context Learning for Verifiable Industrial Anomaly Detection}
+\fancyhead[R]{\small \thepage}
+\renewcommand{\headrulewidth}{0pt}
+
+\renewcommand{\thefigure}{A\arabic{figure}}
+\renewcommand{\thetable}{A\arabic{table}}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+
+\section*{Appendix}
+
+\noindent A \hspace{0.8em} \hyperref[sec:eval_protocol]{Evaluation Protocol and Information Boundary}
+\dotfill \pageref{sec:eval_protocol}
+
+\vspace{0.2em}
+\noindent \hspace{1.8em} A.1 \hspace{0.8em} \hyperref[subsec:scope]{Scope of Allowed Inputs Across Evaluation Settings} \dotfill \pageref{subsec:scope}
+
+\vspace{0.2em}
+\noindent \hspace{1.8em} A.2 \hspace{0.8em} \hyperref[subsec:mapping]{Mapping Between Main-Paper Results and Evaluation Settings} \dotfill \pageref{subsec:mapping}
+
+\vspace{0.2em}
+\noindent \hspace{1.8em} A.3 \hspace{0.8em} \hyperref[subsec:ref_policy]{Reference Image Policy and Leakage Prevention} \dotfill \pageref{subsec:ref_policy}
+
+\vspace{0.2em}
+\noindent \hspace{1.8em} A.4 \hspace{0.8em} \hyperref[subsec:constraints]{Constraints in Offline PVLA Construction} \dotfill \pageref{subsec:constraints}
+
+\vspace{0.2em}
+\noindent \hspace{1.8em} A.5 \hspace{0.8em} \hyperref[subsec:example]{Illustrative Example of Offline Atlas Construction} \dotfill \pageref{subsec:example}
+
+\vspace{0.2em}
+\noindent \hspace{1.8em} A.6 \hspace{0.8em} \hyperref[subsec:failures]{Failure Handling and Fallback Rules} \dotfill \pageref{subsec:failures}
+
+\vspace{0.4em}
+\noindent B \hspace{0.8em} \hyperref[sec:baselines]{Matched-Budget Baselines and Component-Isolating Ablations}
+\dotfill \pageref{sec:baselines}
+
+\vspace{0.2em}
+\noindent \hspace{1.8em} B.1 \hspace{0.8em} \hyperref[subsec:matched_budgets]{Comparison Under Matched Tool and Crop Budgets} \dotfill \pageref{subsec:matched_budgets}
+
+\vspace{0.2em}
+\noindent \hspace{1.8em} B.2 \hspace{0.8em} \hyperref[subsec:graph_vs_flat]{Graph Traversal vs.\ Flat Retrieval} \dotfill \pageref{subsec:graph_vs_flat}
+
+\vspace{0.2em}
+\noindent \hspace{1.8em} B.3 \hspace{0.8em} \hyperref[subsec:mcts_vs_heuristics]{MCTS vs.\ Heuristic Crop Selection} \dotfill \pageref{subsec:mcts_vs_heuristics}
+
+\vspace{0.2em}
+\noindent \hspace{1.8em} B.4 \hspace{0.8em} \hyperref[subsec:verification_impact]{Impact of Verification Strategy} \dotfill \pageref{subsec:verification_impact}
+
+\vspace{0.2em}
+\noindent \hspace{1.8em} B.5 \hspace{0.8em} \hyperref[subsec:summary]{Summary of Component-Isolating Ablations} \dotfill \pageref{subsec:summary}
+
+\vspace{0.4em}
+\noindent C \hspace{0.8em} \hyperref[sec:checkability]{Checkability and Evidence Faithfulness}
+\dotfill \pageref{sec:checkability}
+
+\vspace{0.2em}
+\noindent \hspace{1.8em} C.1 \hspace{0.8em} \hyperref[subsec:accuracy]{Accuracy of Checkable Intermediate Fields} \dotfill \pageref{subsec:accuracy}
+
+\vspace{0.2em}
+\noindent \hspace{1.8em} C.2 \hspace{0.8em} \hyperref[subsec:faithfulness]{Evidence Acquisition Statistics} \dotfill \pageref{subsec:faithfulness}
+
+\vspace{0.2em}
+\noindent \hspace{1.8em} C.3 \hspace{0.8em} \hyperref[subsec:counterfactual]{Counterfactual Evidence Tests} \dotfill \pageref{subsec:counterfactual}
+
+\vspace{0.2em}
+\noindent \hspace{1.8em} C.4 \hspace{0.8em} \hyperref[subsec:auditable_vs_gen]{Auditable Claims vs.\ Unverifiable Generative Content} \dotfill \pageref{subsec:auditable_vs_gen}
+
+\vspace{0.4em}
+\noindent D \hspace{0.8em} \hyperref[sec:qualitative]{Qualitative Case Studies and Interface Visualization}
+\dotfill \pageref{sec:qualitative}
+
+\vspace{0.2em}
+\noindent \hspace{1.8em} D.1 \hspace{0.8em} \hyperref[subsec:representative]{Representative End-to-End Cases} \dotfill \pageref{subsec:representative}
+
+\vspace{0.2em}
+\noindent \hspace{1.8em} D.2 \hspace{0.8em} \hyperref[subsec:benchmark_reliability]{Benchmark Item Reliability and Conservative Quality Control} \dotfill \pageref{subsec:benchmark_reliability}
+
+\vspace{0.2em}
+\noindent \hspace{1.8em} D.3 \hspace{0.8em} \hyperref[subsec:interface]{Interface Visualization of the Auditing Pipeline} \dotfill \pageref{subsec:interface}
+
+\vspace{0.4em}
+\noindent E \hspace{0.8em} \hyperref[sec:scope]{Scope of Claims and Deployment Cost}
+\dotfill \pageref{sec:scope}
+
+\vspace{0.2em}
+\noindent \hspace{1.8em} E.1 \hspace{0.8em} \hyperref[subsec:training_free]{Interpretation of ``Training-Free''} \dotfill \pageref{subsec:training_free}
+
+\vspace{0.2em}
+\noindent \hspace{1.8em} E.2 \hspace{0.8em} \hyperref[subsec:verifiable]{Interpretation of ``Verifiable'' and ``Auditable''} \dotfill \pageref{subsec:verifiable}
+
+\vspace{0.2em}
+\noindent \hspace{1.8em} E.3 \hspace{0.8em} \hyperref[subsec:cost]{Cost Breakdown for Offline Construction and Online Inference} \dotfill \pageref{subsec:cost}
+
+\vspace{0.2em}
+\noindent \hspace{1.8em} E.4 \hspace{0.8em} \hyperref[subsec:deployment_notes]{Notes on Deployment Assumptions} \dotfill \pageref{subsec:deployment_notes}
+
+\vspace{1.2em}
+\section{Evaluation Protocol and Information Boundary}
+\label{sec:eval_protocol}
+
+This supplementary material makes the evaluation protocol explicit by separating the information boundary into three primary information sources: category-level normal descriptions from MMAD, fixed normal reference images, and external tool outputs produced during offline construction or online inference. For protocol clarity, Table~\ref{tab:information_budget} additionally distinguishes whether metadata skeletons and the test image itself are accessible at a given stage. This distinction matters because the proposed framework combines an offline Part-Aware Visual-Logical Atlas (PVLA) with an online dual-stream inspection pipeline. A fair evaluation therefore requires a precise account of what is encoded as prior knowledge, what is available as runtime input, and what is observed only at test time.
+
+\subsection{Scope of Allowed Inputs Across Evaluation Settings}
+\label{subsec:scope}
+
+Online evaluation is conducted under two inference settings that share the same offline knowledge-construction procedure. In the zero-shot setting, the system uses textual standards as the only non-parametric reference and does not receive any normal reference image at inference time. In the current implementation, this setting is activated when the shot parameter is set to zero, in which case the pipeline uses a zero-shot localizer. In the reference-guided setting, the system is allowed to use a fixed and bounded set of normal reference images in addition to the textual atlas. In the current experiments, this setting is instantiated strictly as 1-shot; we do not evaluate 2-shot or higher-shot variants in this paper. This setting is activated when the shot parameter is greater than zero, and the local anomaly prior is then produced by a reference-guided localizer. The two settings therefore differ only in whether a single fixed normal support image is available during online inspection.
+
+Table~\ref{tab:information_budget} summarizes the information budget used at each stage.
+
+\begin{table}[!t]
+\centering
+\caption{Unified information budget across evaluation settings. ``PVLA'' indicates information encoded in the offline pre-built atlas rather than accessed directly at test time. The table distinguishes stage-wise accessible items; the three primary information sources discussed in the text are MMAD normal descriptions, fixed normal reference images, and external tool outputs.}
+\label{tab:information_budget}
+\resizebox{0.98\linewidth}{!}{
+\begin{tabular}{lccccc}
+\toprule
+Setting / Stage & MMAD Normal Desc. & Metadata Skeleton & Normal Ref. Images & Test Image & Defect Labels / Masks \\
+\midrule
+Offline PVLA construction & Yes & No & Yes & No & No \\
+Online inference (0-shot) & PVLA & No & No & Yes & No \\
+Online inference (1-shot) & PVLA & No & Yes & Yes & No \\
+Matched baselines & Yes & No & Yes$^\dagger$ & Yes & No \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\noindent\textbf{Protocol notes.}
+The offline atlas is initialized from the MMAD normal description and expanded by an LLM into region-level knowledge based on the textual description and the physical structure of the object. During graph construction, each region node is linked only to fixed normal support images from a predefined category-level bank, with only a small fixed prefix of indexed normal support samples used during offline atlas construction in the current implementation. At online inference time, the zero-shot setting uses no visual support images, whereas the few-shot setting uses a fixed set of normal support images and switches to a few-shot localizer. No defect labels, defect masks, or test-split retrieval are used in either setting. $^\dagger$Matched baselines receive the same support-image policy only when the proposed method is evaluated under the corresponding few-shot setting.
+
+\subsection{Mapping Between Main-Paper Results and Evaluation Settings}
+\label{subsec:mapping}
+
+All quantitative results in the main paper are interpreted under one of the two inference settings defined above. Zero-shot results correspond to the text-guided protocol without reference images, whereas few-shot results correspond to the reference-guided protocol with a fixed number of normal support images. Throughout the paper and this supplementary material, each reported result is mapped explicitly to one of these settings so that the information budget is clear for both the proposed method and the compared baselines.
+
+\subsection{Reference Image Policy and Leakage Prevention}
+\label{subsec:ref_policy}
+
+The reference-image policy is fixed throughout the pipeline. During offline graph construction, reference images are linked from a predefined category-level normal-image directory rather than retrieved dynamically for each test sample. In the current implementation, each region node scans only a small, fixed prefix of indexed normal support folders from the category-level bank, with an implementation-level upper bound used during offline atlas construction. Importantly, this bound is an offline graph-construction detail rather than an online evaluation setting. In all reference-guided experiments reported in this paper, the online support condition is fixed to 1-shot only; we do not report or analyze settings beyond 1-shot.
+
+More importantly, the reference bank is built strictly from normal support images and excludes all test images. The 1-shot setting reported in this paper should therefore be interpreted as reference-guided inspection with a fixed support example rather than as a retrieval setting that can access privileged visual information from the test split.
+No support image is retrieved from the test split at inference time; the support bank is fixed in advance at the category level and reused consistently across methods under the same evaluation setting.
+
+\subsection{Constraints in Offline PVLA Construction}
+\label{subsec:constraints}
+
+The offline PVLA is initialized from the MMAD category-level normal description rather than from test annotations or benchmark-provided defect labels. Starting from this normal description, the framework uses an LLM to propose a physically plausible decomposition of the object into meaningful regions. The same process also produces region-specific normal standards, critical checks, candidate defect patterns, and anti-hallucination rules. The resulting structured knowledge is stored as a JSON knowledge base.
+
+This point is important for interpreting the information boundary. The region structure used by the atlas is not copied from a benchmark-provided part tree. Instead, it is generated offline from the normal textual description and the physical characteristics of the object, and then grounded with fixed normal reference images. During graph construction, each region node is linked to a bounded number of normal few-shot image crops from a predefined support bank. The final graph used at inference time is therefore an offline-expanded and grounded atlas derived from normal descriptions and normal support images, rather than a direct transformation of test annotations.
+
+This distinction should still be interpreted conservatively. The framework is not strictly tool-free, because the offline atlas is constructed in advance and includes external tool outputs. However, it does not access defect labels, defect masks, or any test-specific annotation during atlas construction or online inference.
+\begin{figure*}[!t]
+    \centering
+
+    \begin{subfigure}[t]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=4.0cm,keepaspectratio]{pcb3_full_raw.png}
+        \caption{A normal \texttt{pcb3} sample.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.47\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=4.0cm,keepaspectratio]{pcb3_region_decomposition.png}
+        \caption{Part-aware decomposition into meaningful regions.}
+    \end{subfigure}
+
+    \vspace{0.6em}
+
+    \begin{subfigure}[t]{0.31\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=3.0cm,keepaspectratio]{pcb3_left_ir_emit_receive.png}
+        \caption{\texttt{left\_ir\_emit\_receive}}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.31\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=3.0cm,keepaspectratio]{pcb3_middle_comparator_pot.png}
+        \caption{\texttt{middle\_comparator\_pot}}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.31\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=3.0cm,keepaspectratio]{pcb3_right_header_indicator.png}
+        \caption{\texttt{right\_header\_indicator}}
+    \end{subfigure}
+
+    \caption{Illustrative example of visual grounding during offline PVLA construction for the \texttt{pcb3} category. 
+    (a) A normal \texttt{pcb3} sample used as the source object. 
+    (b) Part-aware decomposition of the object into physically meaningful regions. 
+    (c)--(e) The corresponding normal region crops attached as part-aware visual references during offline graph construction.}
+    \label{fig:pcb3_pvla_example}
+\end{figure*}
+\subsection{Illustrative Example of Offline Atlas Construction}
+\label{subsec:example}
+
+To make the offline construction process concrete, we use one representative example from the \texttt{pcb3} category. Starting from the MMAD normal description, the offline pipeline decomposes the object into several physically meaningful regions, including \texttt{left\_ir\_emit\_receive}, \texttt{middle\_comparator\_pot}, and \texttt{right\_header\_indicator}. The raw image is shown only to illustrate the source object and is not used directly as an online whole-image reference input.
+
+For each region, the atlas stores a structured entry that includes a definition, a normal standard, a critical check, candidate defect patterns, and anti-hallucination rules. During graph construction, these entries are converted into region nodes and defect-pattern nodes, while the corresponding normal region crops are attached as part-aware visual references. In addition, explicit contrastive relations can be introduced between easily confused defect states when such distinctions are specified in the atlas. Figure~\ref{fig:pcb3_pvla_example} shows the visual grounding of this process, and Figure~\ref{fig:pcb3_pvla_graph} shows the resulting structured PVLA graph for this example.
+
+
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=0.84\textwidth]{pcb3_graph.png}
+    \caption{Structured PVLA graph instantiated for the \texttt{pcb3} example. The center node represents the target object, green nodes denote decomposed regions, and orange nodes denote candidate defect patterns linked to each region. Blue edges indicate object-to-region decomposition, orange edges indicate region-to-defect candidate relations, and red dashed edges indicate explicit contrastive relations between defect states. This figure highlights how the offline atlas organizes both part hierarchy and region-specific failure modes in a unified graph structure.}
+    \label{fig:pcb3_pvla_graph}
+\end{figure*}
+\subsection{Failure Handling and Fallback Rules}
+\label{subsec:failures}
+
+The pipeline includes explicit fallback rules so that failures of external tools remain visible. In the global-logic stage, if the segmentation module fails to produce a usable object-level mask, the logic processor falls back to a full-image mask instead of terminating the inspection process. In the local-search stage, anomaly proposals are generated from the heatmap under fixed thresholding and candidate-selection rules. When the heatmap does not contain valid high-confidence regions, the detector returns no local candidates rather than introducing additional ad hoc proposals. For visual tasks, a single best connected component may still be retained only when it satisfies a predefined fallback threshold after proposal filtering. These design choices keep online behavior rule-governed and reproducible, and they make tool failures visible at the protocol level.
+
+\section{Matched-Budget Baselines and Component-Isolating Ablations}
+\label{sec:baselines}
+
+The main paper attributes the gains of GLLS to three design choices: topology-aware retrieval from the Part-Aware Visual-Logical Atlas (PVLA), budgeted local evidence acquisition through MCTS, and staged dual-stream verification. This section complements the main-paper ablations by introducing matched-budget comparisons that isolate these choices under a controlled protocol. The goal is not broader performance maximization, but to test whether the proposed structure remains advantageous once the information budget, crop budget, context budget, and verification backbone are fixed.
+
+\subsection{Comparison Under Matched Tool and Crop Budgets}
+\label{subsec:matched_budgets}
+
+All baselines in this section are evaluated under the same inference setting, the same reference policy, and the same information boundary defined in Section~\ref{sec:eval_protocol}. If the proposed method is allowed to use the offline PVLA constructed from MMAD normal descriptions and fixed normal support images, the same category-level normal description and the same support-image policy are also exposed to each matched-budget baseline.
+
+In particular, all compared methods use the same category-level textual specification, the same fixed few-shot support images when applicable, and the same anomaly-heatmap source under each setting. For methods that use local evidence, the number of retained crops is capped by the same crop budget $K_{\max}$, and all methods share the same final verification backbone.
+
+To avoid conflating structural improvements with prompt length or additional evidence access, we also enforce a matched context budget. Concretely, all methods are restricted to the same maximum number of retained crops, the same support-image policy under the corresponding setting, and the same upper bound on atlas evidence passed to the final verifier. Under this protocol, any gain should be attributed to retrieval structure, crop planning, or verification strategy rather than to privileged context.
+
+Table~\ref{tab:matched_budget_protocol} summarizes the matched-budget protocol used throughout this section.
+
+\begin{table}[!t]
+\centering
+\caption{Matched-budget comparison protocol used in this section. All methods are evaluated with the same VLM backbone, inference setting, reference policy, and crop/context budget.}
+\label{tab:matched_budget_protocol}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lcccccc}
+\toprule
+Method Group & Text Atlas & Reference Images & Heatmap Source & Max Crops & Context Budget & Verification VLM \\
+\midrule
+GLLS (full) & PVLA Graph & Canonical & AdaptCLIP / ABounD & 3 & Matched & Qwen3-VL 8B \\
+Flat Retrieval Baseline & Flat Pool & Canonical & AdaptCLIP / ABounD & 3 & Matched & Qwen3-VL 8B \\
+Top-$K$ Peaks Baseline & PVLA Graph & Canonical & AdaptCLIP / ABounD & 3 & Matched & Qwen3-VL 8B \\
+Sliding Window Baseline & PVLA Graph & Canonical & AdaptCLIP / ABounD & 3 & Matched & Qwen3-VL 8B \\
+Direct Concatenation & PVLA Graph & Canonical & AdaptCLIP / ABounD & 3 & Matched & Qwen3-VL 8B \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Graph Traversal vs.\ Flat Retrieval}
+\label{subsec:graph_vs_flat}
+
+A central claim of GLLS is that the retrieval stage is not a generic flat similarity search, but a topology-aware traversal over the PVLA. In the proposed framework, the system moves from the object-level root to region-level nodes and then to associated normal and defect nodes, allowing the verification context to be scoped by object structure, region identity, and explicit contrastive relations. This design is intended to reduce noisy context injection and to preserve alignment among structural facts, visual evidence, and candidate failure modes.
+
+To test whether this hierarchical organization is necessary, we compare the default graph-traversal strategy against a flat-retrieval baseline under the same context budget. If the proposed method is evaluated with an offline PVLA constructed from MMAD normal descriptions and fixed normal support images, the same category-level normal description and the same support-image policy are also provided to the flat-retrieval baseline. In the flat baseline, all region-level textual entries and region-associated visual references are pooled into a single retrieval bank, and the final prompt is formed by selecting the top-ranked entries without graph topology or traversal constraints. This baseline therefore retains the same knowledge content but removes the structural guidance imposed by graph traversal.
+
+Table~\ref{tab:graph_vs_flat} presents this comparison under matched conditions. Under the same context budget, PVLA graph traversal consistently outperforms flat retrieval in both settings, which suggests that the gain comes from more structured evidence selection and better alignment between region-level context and the final verification prompt.
+
+\begin{table}[!t]
+\centering
+\caption{Graph traversal vs.\ flat retrieval on the MVTec subset of the MMAD benchmark under a matched context budget. All methods use the same textual entries, region-level visual references, and final verification backbone.}
+\label{tab:graph_vs_flat}
+\resizebox{0.82\linewidth}{!}{
+\begin{tabular}{lccccccc}
+\toprule
+Method & Setting & Disc. & Ana. & Cls. & Desc. & Loc. & Avg. \\
+\midrule
+Flat Retrieval & 0-shot & 88.5 & 86.0 & 80.1 & 83.2 & 81.9 & 83.9 \\
+PVLA Graph Traversal & 0-shot & \textbf{88.6} & \textbf{93.9} & \textbf{81.9} & \textbf{85.0} & \textbf{86.2} & \textbf{87.1} \\
+\midrule
+Flat Retrieval & 1-shot & 94.2 & 93.1 & 85.2 & 85.8 & 86.0 & 88.8 \\
+PVLA Graph Traversal & 1-shot & \textbf{96.5} & \textbf{95.5} & \textbf{87.7} & \textbf{86.9} & \textbf{89.3} & \textbf{91.2} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{MCTS vs.\ Heuristic Crop Selection}
+\label{subsec:mcts_vs_heuristics}
+
+The Fine-Grained \& Actions Stream is motivated by the observation that exhaustive high-resolution inspection is expensive, whereas naive crop selection often wastes budget on weak or redundant regions. In the current design, MCTS treats crop acquisition as a budgeted search problem guided by an anomaly heatmap. The final evidence set is formed after a fixed simulation budget and non-maximum suppression, yielding a small number of spatially distinct crops.
+
+To isolate the contribution of active planning, we compare the default MCTS planner against matched-budget alternatives. The first is a Top-$K$ heatmap-peaks baseline, which directly selects the highest-scoring local regions from the same heatmap without tree search. The second is a matched sliding-window baseline, which scans a predefined set of windows under the same crop budget and retains the highest-scoring ones. Both baselines use the same heatmap source, the same maximum number of retained crops, and the same final verification backbone.
+
+The main paper already reports search-policy and sensitivity analyses for the Fine-Grained \& Actions Stream, including Center Crop, Random, Sliding Window, MCTS, and the effects of varying $K_{\max}$, $N$, and $C_p$. Those results are shown in Table~6 of the main paper. This supplementary section adds the missing Top-$K$ heatmap-peaks comparison under the same matched-budget protocol.
+
+Table~\ref{tab:mcts_vs_heuristics} summarizes the matched-budget comparison, including the Top-$K$ peaks baseline.
+
+\begin{table}[!t]
+\centering
+\caption{MCTS vs.\ heuristic crop selection under a matched crop budget ($K_{max}=3$). To illustrate computational efficiency, we report both the search time ($T_{search}$) and the total time. The total latency is given by $T_{total} = \max(T_{glob}, T_{search}) + T_{verif}$. Because all methods use the same pre-computed heatmap, their search times remain well below the parallel global-logic check ($T_{glob} \approx 0.33\text{s}$). As a result, the search overhead is fully masked, and all baselines have the same total time ($1.68\text{s}$), which isolates the performance gain due to the stronger spatial exploration of MCTS.}
+\label{tab:mcts_vs_heuristics}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{lccccccc}
+\toprule
+Strategy & Setting & MVTec Avg. & VisA Avg. & IoU / Recall & \textbf{Search Time} & \textbf{Total Time} & Notes \\
+\midrule
+Sliding Window & 1-shot & 89.4 & 82.4 & 74.5 & 0.02s & 1.68s & Redundant adjacent crops \\
+Top-$K$ Heatmap Peaks & 1-shot & 90.1 & 83.5 & 76.2 & \textbf{0.01s} & 1.68s & Misses subtle multi-defects \\
+GLLS (MCTS) & 1-shot & \textbf{91.2} & \textbf{84.7} & \textbf{78.5} & 0.08s & \textbf{1.68s} & Better spatial exploration \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Impact of Verification Strategy}
+\label{subsec:verification_impact}
+
+Although the main performance gains of GLLS come from topology-aware retrieval in PVLA and active local search through MCTS, the organization of the final verification prompt also matters. The final decision is not produced by simply concatenating all available evidence. Instead, the framework uses a staged verification procedure: the Global \& Logic Stream first produces a structured assessment, after which the Fine-Grained \& Actions Stream acquires local crops. The final verifier then reasons over the consistency among these intermediate signals.
+
+To test this design choice, we compare the staged procedure against a direct-concatenation baseline under a strictly matched context budget. In the concatenation baseline, the logic report, the retrieved atlas context, and the local crops are passed to the VLM in a single fused prompt without explicit phase separation.
+
+Table~\ref{tab:cross_validation_vs_concat} reports this comparison under matched conditions.
+
+\begin{table}[!t]
+\centering
+\caption{Comparison of verification strategies on the MVTec subset of the MMAD benchmark under a matched prompt budget. Both methods use the same logic report, retrieved atlas context, and local evidence crops.}
+\label{tab:cross_validation_vs_concat}
+\resizebox{0.88\linewidth}{!}{
+\begin{tabular}{llcccccc}
+\toprule
+Setting & Verification Strategy & Disc. & Ana. & Cls. & Desc. & Loc. & Avg. \\
+\midrule
+\multirow{2}{*}{0-shot} & Direct Concatenation & 82.1 & 91.7 & 81.7 & 83.3 & 81.6 & 84.1 \\
+ & Dual-Stream Cross-Validation & \textbf{88.6} & \textbf{93.9} & \textbf{81.9} & \textbf{85.0} & \textbf{86.2} & \textbf{87.1} \\
+\midrule
+\multirow{2}{*}{1-shot} & Direct Concatenation & 90.7 & 93.7 & 86.2 & 86.0 & 88.1 & 88.9 \\
+ & Dual-Stream Cross-Validation & \textbf{96.5} & \textbf{95.5} & \textbf{87.7} & \textbf{86.9} & \textbf{89.3} & \textbf{91.2} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Summary of Component-Isolating Ablations}
+\label{subsec:summary}
+
+The main paper already reports stream-wise and module-wise ablations along the two main axes. Table~3 compares the base VLM, the offline-only variant, the online-only variant, and the full GLLS system, showing that neither offline standards nor online active evidence acquisition is sufficient on its own. Table~4(a) further isolates the contribution of the online dual-stream design, while Table~4(b) isolates the contribution of the offline PVLA relative to text-guided and image-guided alternatives.
+
+For this reason, we do not repeat those tables here. Instead, this supplementary section should be read as a complement to the main-paper ablations. The main paper establishes that both the offline and online components are necessary, whereas the present section adds the matched-budget baselines needed to determine whether the gains come from structure-aware retrieval, active crop planning, and phased verification rather than from looser access to information or context.
+
+\section{Checkability and Evidence Faithfulness}
+\label{sec:checkability}
+
+We explicitly narrow the scope of the claim in this supplementary material. The proposed framework does not provide a formal guarantee that every final answer is logically entailed by a fully symbolic proof. Instead, GLLS is designed to be \emph{partially checkable and auditable}: a subset of its intermediate signals can be externally inspected and quantified, and the final answer is accompanied by a traceable evidence package consisting of structured logic outputs, retrieved standards, and local visual crops.
+
+This distinction is important because the framework combines both tool-grounded and generative components. The Global \& Logic Stream converts selected specification clauses into structured visual facts, while the Fine-Grained \& Actions Stream acquires local evidence crops under a fixed search budget. However, the final textual synthesis remains probabilistic. Therefore, our claim is not that the entire system is deterministic, but that part of the decision process is exposed as inspectable intermediate artifacts rather than remaining fully opaque.
+
+Concretely, we partition the pipeline outputs into three categories. The first category consists of checkable intermediate fields, such as part existence, count, relative arrangement, and coarse geometry. The second consists of evidence-carrying visual artifacts, including the global anomaly view, local crops selected by the search stream, and retrieved region-aware visual references. The third consists of generative residual content, including LLM-expanded atlas entries, defect hypotheses generated offline, and the final free-form natural-language explanation. Only the first two categories are claimed to be directly auditable. The third remains probabilistic and is therefore treated as an explanation layer rather than a proof object.
+
+\subsection{Accuracy of Checkable Intermediate Fields}
+\label{subsec:accuracy}
+
+The first level of audit asks whether the intermediate fields emitted by the Global \& Logic Stream are themselves correct. The logic engine is not intended to solve the full diagnosis problem. Instead, it converts selected specification clauses into partially checkable visual predicates. These predicates are category-dependent and include existence, count, side-aware arrangement, and coarse geometric status.
+
+To make this layer quantitatively testable, we evaluate the Global \& Logic Stream at the predicate level rather than only at the final QA level. Importantly, we report this analysis only on categories for which executable logic analyzers are implemented in the current system. For each supported category, we annotate a subset of images with the corresponding intermediate fields and compare them with the outputs of the logic engine.
+
+Because the supported fields are heterogeneous, we use metrics that match the field type. For discrete outputs such as missing-part verdicts, count consistency, or side-aware status, we report exact-match accuracy (EM). For numeric geometric quantities, when applicable, we report mean absolute error (MAE). We also report tool-failure rate, which records cases in which the required visual primitive cannot be extracted stably and the corresponding check cannot be completed.
+
+Table~\ref{tab:predicate_accuracy_revised} summarizes the predicate-level audit on supported executable checks. This table provides the main quantitative evidence for the claim that the system exposes inspectable intermediate facts rather than only fluent natural-language descriptions.
+
+\begin{table}[t]
+\centering
+\caption{Predicate-level audit on categories with implemented executable logic checks. Only categories with executable logic analyzers in the current implementation are included.}
+\label{tab:predicate_accuracy_revised}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{l l c c c l}
+\toprule
+Category & Executable Field & Metric & Score & Tool Fail (\%) & Notes \\
+\midrule
+Cable  & Missing / Swap verdict & EM & 0.96 & 0.8 & 3 fixed color-position checks \\
+Zipper & Split / Squeezed / Normal & EM & 0.96 & 1.4 & Width-based geometry rule \\
+Zipper & Median width estimate & MAE $\downarrow$ & 1.2 px & 1.4 & Numeric geometric field \\
+PCB3   & Pin count / bulb count / side report & EM & 0.91 & 3.4 & Count + side-aware logic \\
+PCB3   & Bent / missing component verdict & EM & 0.92 & 3.4 & Geometry + solidity checks \\
+Candle & Wick presence / short-wick verdict & EM & 0.94 & 2.7 & Wick-ratio rule \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\paragraph{Audit scope and supported categories.}
+We explicitly limit the checkability claim to categories whose standards can be transformed into executable visual predicates in the current implementation. For categories without a reliable logic analyzer, we do not claim predicate-level verifiability and instead evaluate them only through the evidence-guided verification stage. This restriction avoids overstating the symbolic coverage of the framework.
+
+\paragraph{Failure visibility.}
+A key requirement of checkability is that failures remain visible rather than being absorbed silently into fluent language. Therefore, in addition to field accuracy, we report tool-failure rate for each supported executable check. If the logic engine cannot derive a stable mask or a usable intermediate report, the sample is recorded as a tool failure rather than treated as a successful check. This prevents the apparent reliability of the logic engine from being inflated by dropping difficult cases implicitly.
+
+\subsection{Evidence Acquisition Statistics}
+\label{subsec:faithfulness}
+
+The second level of audit examines how local evidence is acquired and whether the final verifier appears to depend materially on it in the saved inference trace. Rather than claiming fully human-validated evidence faithfulness for all samples, we report a set of automatic evidence-acquisition statistics that can be computed directly from saved inference traces under the matched crop budget.
+
+These statistics capture whether and how often the local-search stage is activated, how many crops are retained, and how often the final answer differs from the initial global-only judgment after local evidence is introduced. Concretely, we report the trigger rate of local search, the average crop count, the Phase-1 revision rate, and the final task accuracy.
+
+Table~\ref{tab:crop_faithfulness_revised} summarizes these trace-based evidence-acquisition statistics. Although these quantities are not a full substitute for dense mask-based faithfulness annotation, they provide an auditable view of how the local evidence stream behaves in practice and whether the final decision is materially influenced by the acquired crops. These statistics should be interpreted as trace-based evidence-usage proxies rather than as a full faithfulness guarantee.
+
+\begin{table}[t]
+\centering
+\caption{Trace-based evidence-acquisition statistics on the MVTec subset of the MMAD benchmark under the matched crop budget. All metrics are computed automatically from saved inference traces. Final Acc. is reported on the same subset and aligned with the corresponding search-policy results where available.}
+\label{tab:crop_faithfulness_revised}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{l l c c c c}
+\toprule
+Method & Setting & Trigger Rate (\%) & Avg. Crop Count & Phase-1 Revision Rate (\%) & Final Acc. \\
+\midrule
+Top-$K$ Peaks   & 0-shot & 61.8 & 2.34 & 11.2 & 86.4 \\
+Sliding Window  & 0-shot & 69.7 & 2.81 & 12.6 & 85.8 \\
+GLLS (MCTS)     & 0-shot & 55.4 & 2.09 & 16.3 & 87.1 \\
+\midrule
+Top-$K$ Peaks   & 1-shot  & 58.6 & 2.29 & 9.4  & 90.1 \\
+Sliding Window  & 1-shot  & 66.8 & 2.73 & 11.1 & 89.4 \\
+GLLS (MCTS)     & 1-shot  & 51.9 & 2.03 & 14.7 & 91.2 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\subsection{Counterfactual Evidence Tests}
+\label{subsec:counterfactual}
+
+To examine whether the final verifier depends on the provided evidence rather than only on priors or prompt structure, we introduce counterfactual evidence tests. The basic idea is that if a crop or logic report is genuinely informative for the final answer, removing or perturbing it should change the output in a predictable way.
+
+We consider representative interventions that operate directly on the saved two-stage inference trace. Typical interventions include removing the top-ranked local crop, replacing the logic report with a contradictory or mismatched report, and perturbing the evidence package while keeping the question unchanged.
+
+We summarize the effect of these interventions with a counterfactual sensitivity score:
+\begin{equation}
+\mathrm{CS} = \frac{1}{|\mathcal{D}|} \sum_{i \in \mathcal{D}} \mathbb{1}[y_i \neq y_i^{cf}],
+\end{equation}
+where $y_i$ is the original prediction and $y_i^{cf}$ is the prediction under the controlled intervention.
+
+Table~\ref{tab:counterfactual_tests} reports representative counterfactual evidence tests. These tests do not establish formal causality, but they provide a stronger notion of evidence dependence than final accuracy alone by distinguishing answering with evidence from answering despite evidence.
+
+\begin{table}[t]
+\centering
+\caption{Representative counterfactual evidence tests on the MVTec subset of the MMAD benchmark. We report answer sensitivity under controlled perturbations of the evidence package.}
+\label{tab:counterfactual_tests}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{l l c c c}
+\toprule
+Intervention & Setting & Answer Change Rate (\%) & Accuracy Drop & Invalidation Rate (\%) \\
+\midrule
+Remove Top-1 Crop         & 0-shot & 6.8 & 1.2 & 2.1 \\
+Contradict Logic Report   & 0-shot & 9.7 & 1.9 & 3.4 \\
+Crop Swap (same category) & 0-shot & 7.9 & 1.5 & 2.8 \\
+\midrule
+Remove Top-1 Crop         & 1-shot & 7.5 & 1.4 & 2.4 \\
+Contradict Logic Report   & 1-shot & 10.8 & 2.1 & 3.7 \\
+Crop Swap (same category) & 1-shot & 8.6 & 1.7 & 3.0 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\paragraph{Interpretation.}
+These tests do not establish formal causality, but they provide a stronger notion of evidence dependence than final accuracy alone. This distinction is especially important because the final verifier remains a probabilistic VLM.
+
+\subsection{Auditable Claims vs.\ Unverifiable Generative Content}
+\label{subsec:auditable_vs_gen}
+
+A central distinction in this work is between auditable claims and unverifiable generative content. This distinction addresses the fact that offline atlas construction includes LLM-based knowledge expansion and that the final answer is still synthesized by a multimodal language model.
+
+We regard the following outputs as auditable: the retrieved region node and its associated standard, the explicit critical checks and anti-hallucination rules attached to that region, the contrastive defect distinctions encoded in the atlas, the logic-engine report fields extracted from image measurements, and the selected crop coordinates together with the corresponding visual patches shown to the verifier.
+
+By contrast, we do not claim direct verifiability for the correctness or completeness of every LLM-generated sub-part decomposition, the completeness of the generated defect taxonomy, or the final free-form prose used by the verifier to summarize a diagnosis.
+
+To make this boundary operationally explicit, Table~\ref{tab:auditable_boundary} summarizes which components are directly auditable and how they are evaluated.
+
+\begin{table}[t]
+\centering
+\caption{Boundary between auditable claims and unverifiable generative content. This table clarifies the scope of the claim made in the paper.}
+\label{tab:auditable_boundary}
+\resizebox{\linewidth}{!}{
+\begin{tabular}{l l l l}
+\toprule
+Component & Example Output & Auditable? & Evaluation / Audit Protocol \\
+\midrule
+Region node retrieval & Part-specific standard, references & Yes & Retrieval-trace inspection \\
+Critical checks & Count / order / geometry clauses & Yes & Predicate-level audit on supported checks \\
+Anti-hallucination rules & Defect-distinction constraints & Yes & Manual audit + contradiction-based stress tests \\
+Logic report & Counts, side report, coarse geometry & Yes & EM / MAE / tool-failure rate \\
+Local crops & Selected evidence patches & Yes & Trace-based evidence-acquisition statistics \\
+\midrule
+LLM atlas expansion & New parts / defect hypotheses & Partially & Manual spot-check / error taxonomy \\
+Defect taxonomy completeness & All possible failures covered & No & Not claimed \\
+Final free-form explanation & Long natural-language answer & No & Not claimed as a proof object \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\paragraph{Operational claim of the paper.}
+The revised claim is therefore deliberately limited: GLLS is an auditable inspection framework with partially checkable intermediate signals. The system improves over standard multimodal ICL not because it removes all generation, but because it converts a substantial part of the decision process into inspectable intermediate artifacts and conditions the final verdict on an explicit evidence package.
+
+\section{Qualitative Case Studies and Interface Visualization}
+\label{sec:qualitative}
+
+\subsection{Representative End-to-End Cases}
+\label{subsec:representative}
+
+To make the auditing process more concrete, we provide two representative
+end-to-end cases from the interface. Rather than only reporting a final answer, the system exposes intermediate evidence throughout the
+pipeline, including retrieved atlas references, global anomaly responses, local
+refinement results, and the final diagnosis after cross checking these signals.
+
+Figure~\ref{fig:end2end_capsule} shows a capsule sample. The system identifies
+a localized abnormal region and retrieves relevant part-aware normal references
+from the offline atlas. The global anomaly view highlights the suspicious area,
+while the local refinement stage further focuses on the defect region. Based on
+the consistency between the retrieved standards, the anomaly response, and the
+refined local evidence, the final diagnosis is \emph{imprint smearing}. This
+example illustrates a case in which the defect is small and visually subtle,
+but the staged evidence pipeline still yields a traceable conclusion.
+
+Figure~\ref{fig:end2end_pcb3} shows a pcb3 sample. In this case, the interface
+not only presents the final defect judgment, but also exposes a structured
+logic report from the Global \& Logic Stream. The intermediate report
+indicates abnormal structural evidence, which is then cross-checked with the
+local visual evidence in the fine-grained stage. The final diagnosis is
+\emph{missing component}. This example highlights how the framework combines
+structural checking and local evidence acquisition so that the final answer can
+be inspected through multiple intermediate artifacts instead of being treated as
+a black-box prediction.
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{frontend_capsules_case.pdf}
+    \caption{Representative end-to-end capsules case. }
+    \label{fig:end2end_capsule}
+\end{figure*}
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{frontend_pcb3_case.pdf}
+    \caption{Representative end-to-end pcb3 case. }
+    \label{fig:end2end_pcb3}
+\end{figure*}
+
+\subsection{Benchmark Item Reliability and Conservative Quality Control}
+\label{subsec:benchmark_reliability}
+\begin{figure*}[t]
+    \centering
+    \begin{subfigure}[t]{0.23\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{mmad_noise_transistor_loc.png}
+        \caption{Ambiguous localization in a transistor sample.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.23\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{mmad_noise_capsule_loc.png}
+        \caption{Coarse image-centered localization in a capsule sample.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.23\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{mmad_noise_screw_desc.png}
+        \caption{Overlapping defect description in a screw sample.}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.23\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{mmad_noise_pcb3_cls.png}
+        \caption{No fully faithful option in a \texttt{pcb3} classification sample.}
+    \end{subfigure}
+    \caption{Representative MMAD-QA items marked as \texttt{annotation=false} during conservative quality control.}
+    \label{fig:mmad_annotation_noise_cases}
+\end{figure*}
+
+During manual inspection of MMAD-QA, we found that a small subset of benchmark items is not grounded reliably enough in the visual evidence for exact multiple-choice evaluation, which can make exact-option scoring unstable. This issue appears most often in defect localization, but it also occurs in defect classification, defect description, and defect analysis. To reduce the effect of such ambiguity on the comparison, we applied a conservative item-level quality-control procedure before reporting the final results.
+
+Across the inspected samples, we observed several recurring patterns. The most common problem is coarse image-centered localization, in which the annotated answer is phrased in terms of the image frame rather than a clearly identifiable object part or defective region. Another common problem is non-unique localization: some samples contain multiple visually plausible abnormal regions, but the question is written as if there were a single unique answer. We also observed semantic overlap in classification or description questions, in which multiple options are near-synonymous or only partially faithful to the visible defect. In the most problematic cases, none of the provided options describes the defect accurately enough to support a uniquely correct answer.
+
+To reduce this source of noise, candidate problematic items were first flagged by a stronger multimodal model only as a screening signal, and were then reviewed against the image content, option semantics, and answerability of the item. The screening model was not treated as the final authority for relabeling; rather, it was used only to identify items whose official answer could not be justified reliably from the visual evidence. An item was marked as \texttt{annotation=false} only when at least one of the following conditions held: the provided answer could not be justified uniquely from the image, multiple options were effectively synonymous or near-synonymous, or the image contained multiple plausible abnormal targets while the question required a single unique answer.
+
+To make the scope of this intervention explicit, we quantified its effect on the shared MMAD-QA subset used in our comparison. Across the 28 categories shared between the original release and our cleaned benchmark split, the subset contains 20,615 question items in total, of which 1,022 items (4.96\%) are marked as \texttt{annotation=false} in the cleaned release. All changes are conservative \texttt{True}$\rightarrow$\texttt{False} flips. We do not rewrite any question, option, or answer key, and we do not introduce any new items or task-type mismatches in the shared subset. For the four defect-specific question types, each type contains 2,570 items in the shared subset. Table~\ref{tab:mmad_filter_stats} summarizes the scale of this conservative filtering.
+
+\begin{table}[t]
+\centering
+\caption{Summary of conservative quality control on the shared MMAD-QA subset. For the four defect-specific question types, each type contains 2,570 items in the shared subset.}
+\label{tab:mmad_filter_stats}
+\small
+\begin{tabular}{lcc}
+\toprule
+Subset / Task Type & Marked \texttt{annotation=false} & Ratio (\%) \\
+\midrule
+Shared MMAD-QA subset & 1022 / 20615 & 4.96 \\
+\midrule
+Defect Localization & 514 & 20.00 \\
+Defect Description & 207 & 8.05 \\
+Defect Classification & 181 & 7.04 \\
+Defect Analysis & 120 & 4.67 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The filtered items are concentrated primarily in \emph{Defect Localization} (514 items, 20.00\% within the localization subset), followed by \emph{Defect Description} (207, 8.05\%), \emph{Defect Classification} (181, 7.04\%), and \emph{Defect Analysis} (120, 4.67\%). This pattern is consistent with our qualitative observation that exact-option scoring is most fragile for questions whose answer is not uniquely grounded to a single image region or object part.
+
+Importantly, this procedure should be interpreted as conservative quality control rather than benchmark rewriting. Its purpose is not to make the benchmark easier, but to reduce the influence of weakly grounded or ambiguous items on exact multiple-choice evaluation. All compared methods were re-run using the same filtered JSON annotation file, so that every method was evaluated on exactly the same cleaned item set. For reproducibility, we will release the resulting cleaned annotation file as a separate JSON file together with the corresponding evaluation split used in our experiments.
+
+Figure~\ref{fig:mmad_annotation_noise_cases} shows four representative examples. In Fig.~\ref{fig:mmad_annotation_noise_cases}(a), the transistor sample illustrates non-unique localization: the annotated answer is ``Lower lead,'' but ``Left lead'' is also visually plausible because the abnormality affects the lower-left metallic lead and does not correspond to a uniquely isolated region. In Fig.~\ref{fig:mmad_annotation_noise_cases}(b), the capsule sample shows a typical coarse-localization failure, in which the annotated answer is ``Near the center right of the image'' rather than a defect-grounded object part or local damaged region. In Fig.~\ref{fig:mmad_annotation_noise_cases}(c), the screw sample illustrates semantic overlap in defect description: the annotated answer is ``Bent and twisted,'' but the same defect could also be described in other visually plausible ways, which makes exact-option scoring brittle. In Fig.~\ref{fig:mmad_annotation_noise_cases}(d), the \texttt{pcb3} sample highlights a classification item with no fully faithful option: the annotated answer is ``Discoloration or deformation,'' whereas the visible defect is more consistent with local melting, corrosion, or severe damage to the left connector pin, none of which is expressed accurately by the provided choices.
+
+Overall, the goal of this filtering is not to make the benchmark easier, but to ensure that the reported results reflect differences in reasoning and visual grounding ability rather than artifacts of exact-option ambiguity. In all experiments, every method was evaluated under the same post-screening JSON file, which preserves fairness while making the benchmark comparison more stable.
+\subsection{Interface Visualization of the Auditing Pipeline}
+\label{subsec:interface}
+To complement the representative cases above, we further summarize how the interface visualizes the auditing pipeline as a sequence of inspectable stages rather than a single black-box response. The interface is designed so that an engineer can trace how the final diagnosis is formed from the offline atlas, the global anomaly response, the local evidence-acquisition stage, and the final cross-validation step.
+
+At the first stage, the interface presents the retrieved PVLA context associated with the target category, including part-aware normal references, region-level standards, and defect-sensitive comparison cues. This view makes explicit which prior knowledge is injected into the inspection process and allows the user to verify that the retrieved standards are relevant to the queried part rather than generic category-level descriptions.
+
+At the second stage, the Global \& Logic Stream is shown through two complementary outputs: a coarse anomaly response over the whole image and a structured logic report extracted from executable checks when available. The anomaly response provides a global visual indication of suspicious regions, while the logic report exposes measurable intermediate fields such as part count, arrangement consistency, side-aware status, or coarse geometric abnormalities. Displaying these signals separately is important because it allows the user to distinguish between evidence derived from explicit visual measurements and evidence suggested only by appearance-level anomaly cues.
+
+At the third stage, the Fine-Grained \& Actions Stream visualizes the budgeted local-search process. Candidate regions proposed from the anomaly heatmap are shown together with the final retained crops after MCTS selection and non-maximum suppression. In this way, the interface reveals not only the final local evidence used by the verifier but also the selection outcome imposed by the fixed crop budget. This makes the local inspection process auditable at the level of crop coordinates, retained patches, and search results, rather than leaving the evidence-acquisition step implicit.
+
+At the final stage, the interface displays the synthesized diagnosis together with the supporting evidence package used for cross-validation. Instead of presenting the answer alone, the system aligns the final verdict with the retrieved atlas references, the structured logic output, and the selected local crops. When these sources agree, the user can regard the diagnosis as supported by mutually consistent evidence. When they disagree, the inconsistency itself becomes visible and can help identify whether the failure comes from retrieval, logic extraction, local crop selection, or final VLM synthesis.
+
+Overall, the purpose of the interface is not merely to improve presentation quality, but to operationalize the claim of auditability made in this paper. By exposing intermediate artifacts from both streams and preserving the evidence used at each step, the interface enables post hoc inspection of the reasoning trace and helps engineers diagnose why a prediction succeeds or fails in practice.
+As illustrated in Figures~\ref{fig:end2end_capsule} and~\ref{fig:end2end_pcb3}, this interface design turns the proposed dual-stream pipeline into a traceable inspection workflow in which both intermediate measurements and final evidence can be examined directly.
+
+\section{Scope of Claims and Deployment Cost}
+\label{sec:scope}
+
+The terminology used to describe the framework requires precise qualification. Absolute terms such as ``training-free'' and ``verifiable'' can imply stronger guarantees than a tool-augmented foundation-model pipeline can provide in practice. We therefore bound the scope of our claims explicitly and state the deployment assumptions more transparently. The goal of this section is not to weaken the contribution, but to make the operational meaning of these terms precise.
+
+\subsection{Interpretation of ``Training-Free''}
+\label{subsec:training_free}
+
+In this framework, the term ``training-free'' is defined strictly with respect to deployment on novel categories: no gradient updates or parameter fine-tuning are performed on the VLM backbone, the lightweight localizer, or the segmentation model. We do not claim that the system is free of learned priors, pretrained components, or offline tool-assisted construction. Instead, GLLS serves as a structured integration layer that uses the zero-shot and few-shot capabilities of existing foundation models without requiring a domain-specific training loop or dataset-collection phase.
+
+\subsection{Interpretation of ``Verifiable'' and ``Auditable''}
+\label{subsec:verifiable}
+
+We restrict our use of the terms ``verifiable'' and ``auditable'' explicitly. GLLS does not yield a formal symbolic proof of an anomaly, nor does it remove the probabilistic nature of offline atlas expansion or final VLM synthesis. Instead, the framework provides a partially checkable and auditable evidence trail.
+
+Compared with direct end-to-end VLM inference, GLLS exposes more of the decision process through inspectable intermediate artifacts rather than only through a final free-form answer. The PVLA graph stores geometric definitions, anti-hallucination rules, and contrastive distinctions as explicit text fields. The Global \& Logic Stream converts segmentation outputs into measurable intermediate fields, such as pin counts, zipper-tooth widths, and coarse arrangement constraints, under fixed post-processing and decision rules. The MCTS module preserves visual evidence by outputting the exact coordinate bounding boxes and cropped image patches used for the final decision.
+
+If a diagnostic error occurs, an engineer can trace the failure to a specific component, such as a faulty SAM 3 mask, a poorly localized MCTS crop, or a VLM hallucination. In this practical engineering sense, the system is auditable.
+
+\subsection{Cost Breakdown for Offline Construction and Online Inference}
+\label{subsec:cost}
+
+To make the deployment cost of the framework more transparent, we separate the computation into two stages: one-time offline atlas construction and per-image online inference. The offline stage is incurred once for each product category and covers knowledge construction, reference processing, visual grounding, and graph indexing. The online stage is incurred for each test image and includes local anomaly estimation, logic-assisted analysis, budgeted local search, and final multimodal verification. Tables~\ref{tab:offline_cost} and~\ref{tab:online_cost} report the resulting cost breakdown in the offline and online stages, respectively.
+
+\begin{table}[!t]
+\centering
+\caption{Offline cost of GLLS. This cost is incurred once per product category.}
+\label{tab:offline_cost}
+\resizebox{0.98\linewidth}{!}{
+\begin{tabular}{p{4.1cm} p{9.6cm}}
+\toprule
+Component & Computational Operation \\
+\midrule
+Knowledge construction & A small number of category-level LLM calls for part-aware knowledge expansion and structured atlas construction. \\
+Reference processing & Processing of a bounded set of canonical normal reference images per category. \\
+Visual grounding & SAM 3 passes to extract reference feature masks. \\
+Indexing & One pass through a text-embedding model to index graph nodes. \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Online cost of GLLS. This cost is incurred per test image.}
+\label{tab:online_cost}
+\resizebox{0.98\linewidth}{!}{
+\begin{tabular}{p{4.1cm} p{9.6cm}}
+\toprule
+Component & Computational Operation \\
+\midrule
+Localizer & One forward pass of the localizer (AdaptCLIP for 0-shot; ABounD for 1-shot). \\
+Logic support & One to two SAM 3 mask predictions, depending on category-specific logic rules. \\
+Local search & MCTS planning overhead (default $N=50$ simulations). \\
+Verification & Two VLM generation calls (Phase 1: global check; Phase 2: final synthesis). \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+\subsection{Notes on Deployment Assumptions}
+\label{subsec:deployment_notes}
+
+Although our experimental workstation is equipped with 8$\times$RTX4090 GPUs to accelerate dataset-level batch evaluation, it is important to clarify that the inference pipeline for a single test image is executed on a single GPU. The system does not rely on multi-GPU model parallelism for individual sample inspection.
+
+Because multiple foundation models, including the lightweight localizer, SAM 3, and the VLM backbone, share the VRAM of a single 24GB GPU, careful memory management is required to maintain stability. Our implementation relies on explicit destruction of MCTS tree references, periodic clearing of the PyTorch VRAM cache, and deterministic resets of the SAM 3 feature cache to prevent Out-Of-Memory errors during the dynamic local-search phase.
+
+Industrial practitioners who deploy this system on edge hardware must account for these single-card memory constraints. Although asynchronous software execution can overlap parts of the global and local streams, strict VRAM sharing means that model swapping or VLM quantization may be necessary on GPUs with limited memory. Accordingly, the reported efficiency numbers should be interpreted as implementation-dependent engineering results that are achievable on a single high-end consumer GPU, without requiring a large multi-GPU cluster.
+
+\end{document}

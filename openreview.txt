@@ -1,0 +1,146 @@
+Meta Review of Submission9365 by Area Chair CCUy
+Meta Reviewby Area Chair CCUy07 Jun 2026, 16:33 (modified: 20 Jun 2026, 14:06)Senior Area Chairs, Area Chairs, Program Chairs, Authors, Reviewers SubmittedRevisions
+Metareview:
+The paper proposes GLLS, a training-free dual-stream multimodal in-context learning framework for industrial anomaly detection, composed by several modules. It combines a Part-Aware Visual-Logical Atlas PVLA, a SAM3-based global logic checks, and a Monte Carlo Tree Search MCTS-based local search stream. This last serves to guide an LMM verification. Zero-shot and one-shot settings have been evaluated.
+
+The initial reviews were mixed, with two Borderline Accepts and one Borderline Reject. The main concerns were: 1) insufficient methodological clarity, especially around PVLA construction, Eq. 3, Eq. 6, and the final decision process; 2) questionable fairness of comparisons, since GLLS uses several external modules and structured references; 3) limited justification for the MCTS component over simpler top-k heatmap selection; 4) dependency on GPT-5/SAM3 and possible overclaiming of the PVLA contribution; and, most importantly to the AC, 5) the use of accuracy-based metrics rather than standard anomaly-detection metrics.
+
+The rebuttal has been extremely dense, and clarified several details, including that 1) one PVLA is built per category without test images or defect labels (answering 1), how SAM prompts and rule execution work, how the final closed-set VLM answer is parsed (answering (2 and 4), and how MCTS compares with top-k heatmap peaks (answer to 3). It also added sensitivity analyses for heatmap quality and PVLA source (answering 4), showing that the method is not strictly tied to GPT-5, and added binary metrics beyond accuracy, answering (5).
+
+The reviewers reacted differently: hHz8 considered the rebuttal sufficient and raised the score from Borderline Accept to Weak Accept; NYyc kept Borderline Accept but remained concerned that MCTS gives only a small gain over max/Top-K selection and that some baselines are still missing; rKtL kept Borderline Reject, acknowledging that some details were clarified but judging the method still too complicated and partly under-specified. At the same time, the reviewer was ok with an acceptance, provided that the two other reviewers were positive.
+
+The discussion has been difficult, since the positive reviewers reacted late. Still, the final analysis is pretty clear, with a Weak Accept, Borderline Accept, and a borderline Reject which is ok if the paper is accepted.
+
+My judgment is Accept. with a very suggestion to the AUthors: the paper should temper claims about methodological novelty, better justify the need for MCTS relative to simpler search, clearly state the role of external modules, and add missing baseline/metric clarifications in the final version. The AC think this way could bring to a definitely better paper.
+
+Final Recommendation: Accept
+
+
+How LMMs could be used for industrial anomaly detection based on prior symbolic knowledge.
+Official Reviewby Reviewer NYyc20 Apr 2026, 21:44 (modified: 20 Jun 2026, 12:58)Program Chairs, Senior Area Chairs, Area Chairs, Reviewers, AuthorsRevisions
+Choose The Contribution Type You Are Using For Your Review: Applied/Systems
+Justify The Above Choice:
+The authors proposed a dual-stream training-free anomaly detection that leverages LMMs in zero- and few-shot settings to identify if structural and/or defect anomalies exist in an industrial type setup. The main idea is to take advantage of the so-called "Part-aware Visual-Logical Atlas" to orchestrate use of the LMM as a structural auditor, that assess the global structure of the product. In addition, Markov Chain Tree Search method is used to identify regions that contain fine-grained defects. Therefore, the contribution seems to be more related to the appropriate combination of techniques that make use of LMMs for their purpose possible.
+
+Paper Summary:
+The authors proposed to form a knowledge graph that encodes the domain knowledge in a certain industrial anomaly detection problem. This graph is constructed through foundation models such as GPT-5 and SAM 3, based off of the textual description of the normal class, and/or technical documents that describe various types of defects, either logical or fine-grained. This knowledge graph is then exploited in a dual stream inference mechanism. 1) Global and Logical Stream: which first uses SAM 3 in order to parse the image into components and facts, such as their spatial arrangement, guided by a set of categorical rules. These are then fed into a multi-modal auditor, i.e. LMM, to make the structural verdict. 2) Fine-Grained and Actions Stream: First, an anomaly heat map through a lightweight method, such as AdaptCLIP [12] or ABounD [11], is constructed. Then, Markov Chain Tree Search, under a certain computational budget, is applied to identify regions of the heat map that are most anomalous. The standard Upper Confidence Bound (UCB) is used to promote exploration of the method, augmented by weighted peak of the heat map in the selected region. These two assessments are then combined through a multi-modal model to reach the final score. The results on MMAD-QA benchmark, MVTecAD and VisA subsets shows superiority of the model compared to various LMM baselines, based on Qwen 2.5 and 3 VL models. Various ablations justifies effectiveness of the method by comparing Offline-only (Knowledge Retrieval), Online-only (Two-stream Verification), and the full GLLS method.
+
+Paper Strengths:
+-- Novelty: The idea seems relatively novel from a system level, i.e. arrangement of various components, although it has been reported in the literature that a parsing of the input image prior to feeding it into LMMs would be beneficial in the context of visual question answering, e.g. see M. Bigverdi et al Perception Tokens Enhance Visual Reasoning in Multimodal Language Models, CVPR 2025. -- Soundness: The idea seems to be sound. Some details are missing such as how the LMM is prompted specifically. -- Empirical Evaluation: The paper is thorough in this respect. It would be beneficial if authors could add other zero/few-shot anomaly detection methods as other baselines to see how the numerical results compare to those methods. -- Generality and Impact: I believe the model being interpretable and few/zero shot are the major advantages, making it ideal for industrial problems.
+
+Major Weaknesses:
+Here are my concerns:
+
+Why the authors use MCTS to find the most anomalous parts of the image? Why not just taking the maximum? (I understand the resolution and time complexity might be the issue here. But the authors did not study and mention how critical this step is.)
+The sensitivity of the method on the quality of the heat map should be ablated.
+The method should be compared against other zero/few shot and logical anomaly detection methods that take description of the normal class as input (in other datasets, in addition to table 2).
+I was wondering why the accuracy is used as the metric here. Most anomaly detection papers use F1 score, AUROC, PRAUC, FPR at TPR = 95% etc. to make the reporting result threshold independent. Accuracy could be completely biased in case of unbalanced datasets.
+Minor Weaknesses:
+NA
+
+Preliminary Recommendation: 4: Borderline Accept
+Justification Of Preliminary Recommendation:
+I feel like with the mentioned weaknesses, the paper still needs extra validation to be publication ready.
+
+Suggestions For Rebuttal:
+Please address my raised points in the major weaknesses.
+
+Ethics Review Flag: No
+Confidence Level: 5: Expert - The reviewer is an authority in the specific subfield addressed by the paper. They are extremely confident in their evaluation and understanding of the work.
+Rebuttal Acknowledgement: 2: My concerns are partially resolved
+Final Justification:
+I would thank authors for the clarification and extra experiments. But the fact that MCTS improves over max only slightly, and the authors main motivation was the noisy nature of signal making max unstable, does not sound reasonable for incorporating MCTS level of complexity. In addition, baselines are still missing. Therefore, I would keep my score unchanged.
+
+Final Recommendation: 4: Borderline Accept
+paper review: 9365
+Official Reviewby Reviewer hHz820 Apr 2026, 17:05 (modified: 20 Jun 2026, 12:58)Program Chairs, Senior Area Chairs, Area Chairs, Reviewers, AuthorsRevisions
+Choose The Contribution Type You Are Using For Your Review: Algorithms/General
+Justify The Above Choice:
+The paper's core contribution is a carefully engineered training-free pipeline that wires together existing components.
+
+Paper Summary:
+The authors tackle industrial anomaly detection (IAD) under a realistic cold-start setting where only natural-language specs and a handful of normal reference images are available. They argue LMMs suffer from logic hallucination and visual bias, while small specialized detectors suffer from semantic blindness and resolution limits. Their proposed framework, GLLS, is training-free and has two phases. On MMAD-QA (MVTec, VisA), GLLS with Qwen3-VL-8B in 1-shot reaches 91.2/84.7 average, clearly beating same-backbone baselines and matching or exceeding Gemini-3.
+
+Paper Strengths:
+S1. Paper is well motivated.
+
+S2. The dual-stream decomposition maps well onto a plausible cognitive story.
+
+S3. Empirical coverage is broad. Three backbones (Qwen2.5-VL 7B, Qwen3-VL 4B/8B), two MMAD subsets, three out-of-distribution datasets, and zero-shot plus one-shot regimes.
+
+S4. Ablations are reasonably thorough.
+
+Major Weaknesses:
+W1. The PVLA contribution is overclaimed given the GPT-5 dependency. The atlas construction leans heavily on GPT-5 to hallucinate sub-parts and defect modes from category names. The paper does not quantify how noisy these expansions are, nor how sensitive final performance is to the generating LLM. If GPT-5 is swapped for GPT-4o or an open-source LLM, how much does performance drop?
+
+W2. Table 4b contains a result the paper quietly passes over. For Qwen2.5-7B, the PVLA variant (70.0 avg) is worse than the Base (73.0), Text-Guided (71.7), and Image-Guided (70.3). The text rationalizes this as "enforcing strict standards on passive low-res inputs increases false positives," but this is a post-hoc explanation, and it undermines the universality of the offline contribution.
+
+W3. Fairness of baseline comparison is unclear. GLLS augments the backbone with SAM 3, GPT-5 knowledge, AdaptCLIP/ABounD heatmaps, MCTS planning, and one reference image. The "base Qwen3-VL" comparison in Table 1 has none of these.
+
+W4. The paper uses GPT-5 and SAM 3, both of which are very recent (SAM 3 arXiv is 2025-11; GPT-5 release is 2025-08). The PVLA generation prompts, filtering thresholds, GPT-5 version/snapshot, and the exact text-to-SAM-3 prompt construction are not provided in the main text.
+
+W5. The MDP formulation for MCTS is underdeveloped.
+
+Minor Weaknesses:
+M1. Figure 1's radar charts are hard to read at the intended size; axis labels overlap.
+
+M2. The MATH on line 256 for R(s_leaf) uses τ_sim = 0.2 without justification or sensitivity analysis.
+
+Preliminary Recommendation: 4: Borderline Accept
+Justification Of Preliminary Recommendation:
+The paper addresses a real and well-motivated problem (cold-start IAD), presents a sensible engineered system, and delivers strong empirical numbers across multiple backbones and datasets. The dual-stream decomposition and the PVLA-based in-context verification paradigm are useful contributions to the IAD-with-LMMs literature, even if each individual component (SAM 3 grounding, MCTS-guided cropping, graph-structured retrieval, LLM knowledge expansion) is borrowed.
+
+Suggestions For Rebuttal:
+Please refer to the weaknesses above.
+
+Ethics Review Flag: No
+Confidence Level: 2: Low Confidence - The reviewer has some familiarity with the topic but does not have deep expertise. They might understand the paper but feel unsure about their evaluation.
+Rebuttal Acknowledgement: 1: My concerns are fully resolved
+Final Justification:
+The rebuttal addresses most of my concerns. In particular, the new sensitivity analyses in Figure 1 show that the framework's performance doesn't strictly depend on GPT-5. I am happy to increase my score to Weak accept.
+
+Final Recommendation: 5: Weak Accept
+A training-free anomaly detection method
+Official Reviewby Reviewer rKtL16 Apr 2026, 18:39 (modified: 20 Jun 2026, 12:58)Program Chairs, Senior Area Chairs, Area Chairs, Reviewers, AuthorsRevisions
+Choose The Contribution Type You Are Using For Your Review: Algorithms/General
+Justify The Above Choice:
+I agree
+
+Paper Summary:
+This paper presents a method called Global Logic and Local Search (GLLS) for anomaly detection without requiring model training or finetuning. It involves an offline atlas construction process that involves GPT5 and SAM3 and an online inference process that involves global logic and local search. The method is evaluated on the MMAD-QA benchmark also with cross domain evaluations.
+
+Paper Strengths:
+It's an interesting idea to perform some structural analysis derived from text and image information.
+
+The results on the benchmark look good.
+
+Comprehensive ablation studies have been conducted.
+
+Major Weaknesses:
+There are quite some method details missing and hence overall, it's difficult to evaluate the soundness of the method. For example, in the offline atlas construction, how are the node features represented? If there are multiple samples of the same structure, are they averaged to produce the atlas? What if there are minor variations across images of the same type, how is the variation handled in computing the atlas? And I might have missed it, how much data is used for the offline stage? How many atlases are constructed?
+
+In the global logic stream, how is the R_logic obtained? Basically, most of the variable definitions in Eq. 3 are quite vague and the overall process of the global logic stream is quite difficult to understand too.
+
+In the final stage, how is y (Eq. 6) derived exactly? What kind of algorithm is used to derive the argmax? Table 5 shows that this stage is the slowest, but it's not clear what's being done here.
+
+While Figure 3 is supposed to give an example for the overall flow, it doesn't really help with explaining how the method works internally in each component, but rather the intermediate outputs. It's still confusing how each of the stages could derive those outputs.
+
+Minor Weaknesses:
+The results are obtained using Qwen. Is there any specific reason why Qwen is chosen? Have other models been tested?
+
+Font size in Table 1 is too small.
+
+Preliminary Recommendation: 3: Borderline Reject
+Justification Of Preliminary Recommendation:
+While this is potentially an interesting method, at this stage, it's rather difficult to understand the method and evaluate its soundness.
+
+Suggestions For Rebuttal:
+Please address the weakness points.
+
+Ethics Review Flag: No
+Confidence Level: 4: High Confidence - The reviewer has strong expertise in the area. They are highly familiar with the relevant literature and can critically evaluate the paper.
+Rebuttal Acknowledgement: 2: My concerns are partially resolved
+Final Justification:
+The rebuttal has clarified some of my questions especially regarding some of the method details. However, it also shows that the method is quite complicated requiring lots of information whereas some design (e.g., Eq 6) is actually more straightforward rather than algorithmic. I'm not really against accepting the paper if other reviewers all like it.
+
+Final Recommendation: 3: Borderline Reject
